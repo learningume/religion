@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>宗教學大師互動課程平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== 頂部導覽列 ==================== -->
+  <header class="bg-[#1E3A5F] text-[#FAF8F5] shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-300/30 flex items-center justify-center text-xl">
+          📜
+        </div>
+        <div>
+          <h1 id="platform-title" class="font-bold text-base sm:text-lg tracking-wide">宗教學大師互動課程平台</h1>
+          <p id="platform-subtitle" class="text-[11px] sm:text-xs text-amber-200/90 hidden sm:block">
+            NotebookLM 多媒體教材整合 · 模組化課程抽換系統
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- 大師課程切換器 -->
+        <div class="flex items-center gap-1.5 bg-white/10 border border-white/20 rounded-lg px-2.5 py-1">
+          <span class="text-xs text-amber-200 hidden sm:inline">目前課程</span>
+          <select id="scholar-selector" onchange="App.switchCourse(this.value)"
+            class="bg-transparent text-white text-xs sm:text-sm font-medium focus:outline-none cursor-pointer pr-1">
+          </select>
+        </div>
+
+        <button onclick="CourseManager.open('courses')"
+          class="px-3 py-1.5 rounded-lg bg-[#D97706] hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold transition shadow-sm flex items-center gap-1.5">
+          <span>🛠️</span>
+          <span>課程管理與抽換</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 主內容區 ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 大師檔案頭卡 (Hero Card) -->
+    <section class="hero-surface rounded-2xl border border-amber-200/80 shadow-sm p-6 flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between">
+      <div class="space-y-3 flex-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="hero-lifespan" class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-[#1E3A5F] text-white"></span>
+          <span id="hero-tagline" class="text-xs font-semibold text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200"></span>
+        </div>
+        <div>
+          <h2 id="hero-name" class="font-serif-academic text-2xl sm:text-3xl font-bold text-[#1E3A5F] tracking-wide"></h2>
+          <p id="hero-en-name" class="text-xs sm:text-sm font-mono text-slate-400 mt-0.5"></p>
+        </div>
+        <p id="hero-bio" class="text-sm text-slate-600 leading-relaxed max-w-3xl"></p>
+        <div id="hero-keywords" class="flex flex-wrap gap-1.5 pt-1"></div>
+      </div>
+
+      <!-- 教材整備儀表板小卡 -->
+      <div class="w-full lg:w-80 shrink-0 bg-white/90 rounded-xl border border-slate-200/90 p-4 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="text-xs font-bold text-slate-500 tracking-wider">本課程教材總覽</span>
+          <span id="hero-asset-folder" class="text-[11px] font-mono text-slate-400 truncate max-w-[160px]" title="教材資料夾路徑"></span>
+        </div>
+        <div id="hero-stats-grid" class="grid grid-cols-3 gap-2 text-center">
+          <!-- JS 動態生成 -->
+        </div>
+        <button onclick="CourseManager.open('publish')"
+          class="w-full py-1.5 px-3 rounded-lg bg-slate-50 hover:bg-amber-50 text-slate-600 hover:text-amber-800 border border-slate-200 hover:border-amber-200 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+          <span>🚀</span><span>匯出設定檔 / 抽換其他大師課程</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 六大互動分頁導覽列 ==================== -->
+    <nav id="main-tabs" class="flex flex-wrap gap-2 border-b border-slate-200 pb-3" aria-label="課程分頁導覽">
+      <button onclick="App.switchTab('videos')" data-tab="videos"
+        class="tab-btn is-active px-4 py-2 rounded-xl text-sm font-semibold border flex items-center gap-1.5">
+        <span>🎬</span><span>影片摘要</span>
+      </button>
+      <button onclick="App.switchTab('audio')" data-tab="audio"
+        class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold border flex items-center gap-1.5">
+        <span>🎧</span><span>語音摘要</span>
+      </button>
+      <button onclick="App.switchTab('slides')" data-tab="slides"
+        class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold border flex items-center gap-1.5">
+        <span>📊</span><span>課程簡報</span>
+      </button>
+      <button onclick="App.switchTab('mindmap')" data-tab="mindmap"
+        class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold border flex items-center gap-1.5">
+        <span>🧠</span><span>互動心智圖</span>
+      </button>
+      <button onclick="App.switchTab('papers')" data-tab="papers"
+        class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold border flex items-center gap-1.5">
+        <span>📚</span><span>檔案與論文分享</span>
+        <span id="tab-badge-papers" class="ml-0.5 px-1.5 py-0.5 rounded-full text-[11px] bg-amber-100 text-amber-800 font-bold">0</span>
+      </button>
+      <button onclick="App.switchTab('socratic')" data-tab="socratic"
+        class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold border flex items-center gap-1.5">
+        <span>🃏</span><span>蘇格拉底提問卡</span>
+      </button>
+    </nav>
+
+    <!-- ==================== 分頁一：影片摘要 ==================== -->
+    <section id="tab-videos" class="tab-panel space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- 主播放器 -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">Video Overview</span>
+                <span id="active-video-module" class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full"></span>
+                <span id="active-video-source-badge" class="text-[11px] font-medium px-2 py-0.5 rounded-full hidden"></span>
+              </div>
+              <h3 id="active-video-title" class="font-bold text-lg text-[#1E3A5F]">影片摘要</h3>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-semibold transition">
+                📂 載入本機影片 (.mp4)
+                <input type="file" accept="video/*" class="hidden" onchange="App.uploadLocalMedia('video', event)" />
+              </label>
+              <button onclick="CourseManager.open('media')"
+                class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                🔗 設定路徑／網址
+              </button>
+            </div>
+          </div>
+
+          <div id="video-stage" class="aspect-video bg-slate-900 rounded-xl overflow-hidden flex items-center justify-center relative">
+            <video id="video-player" controls playsinline class="w-full h-full hidden"></video>
+            <iframe id="video-iframe" class="w-full h-full hidden border-0" title="YouTube 影片播放器" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
+            <div id="video-fileproto-card" class="hidden w-full h-full relative bg-slate-950 flex items-center justify-center">
+              <img id="video-fileproto-thumb" src="" alt="YouTube 影片預覽縮圖" class="absolute inset-0 w-full h-full object-cover opacity-35" />
+              <div class="relative z-10 max-w-lg mx-auto text-center p-6 space-y-3">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/90 text-white text-xs font-bold">
+                  ⚠️ 偵測到本機檔案開啟（file://）— 已自動略過 YouTube 錯誤 153
+                </div>
+                <p class="text-sm sm:text-base font-bold text-white leading-snug">
+                  YouTube 官方安全規範不允許在雙擊 <code class="bg-white/15 px-1.5 py-0.5 rounded text-amber-200">index.html</code>（file://）時內嵌播放
+                </p>
+                <p class="text-xs text-slate-200 leading-relaxed">
+                  請改雙擊資料夾內的 <strong class="text-amber-300">「啟動網站（支援YouTube內嵌）.bat」</strong>（或部署至 GitHub Pages），即可直接在網頁畫面中流暢播放！
+                </p>
+                <div class="pt-1 flex flex-wrap items-center justify-center gap-2">
+                  <a id="video-fileproto-link" href="#" target="_blank" rel="noopener"
+                    class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold shadow-lg transition">
+                    ▶ 先前往 YouTube 觀看
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div id="video-placeholder" class="text-center p-6 text-slate-300 space-y-3 max-w-md">
+              <div class="text-4xl">🎬</div>
+              <p class="text-sm font-semibold text-white">尚未連結此影片檔案</p>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                可直接點右上角「<strong class="text-amber-300">📂 載入本機影片</strong>」立即播放（自動保存於本機瀏覽器，重整不遺失）；
+                或將 NotebookLM 匯出的 MP4 放入 <code id="video-folder-hint" class="text-amber-200 bg-white/10 px-1.5 py-0.5 rounded">assets/max-muller/video/</code> 並在課程管理中設定路徑（也支援 YouTube／Google 雲端硬碟連結）。
+              </p>
+            </div>
+          </div>
+
+          <!-- 外部影片內嵌輔助列 -->
+          <div id="video-embed-bar" class="hidden flex flex-wrap items-center justify-between gap-2 bg-[#FAF8F5] px-3.5 py-2 rounded-xl border border-slate-200 text-xs">
+            <span id="video-embed-hint" class="text-slate-600">已透過內嵌播放器載入外部影片</span>
+            <a id="video-external-link" href="#" target="_blank" rel="noopener"
+              class="px-3 py-1 rounded-lg bg-white hover:bg-slate-100 text-[#1E3A5F] border border-slate-200 font-semibold transition shrink-0">
+              ↗ 新分頁開啟原始影片
+            </a>
+          </div>
+
+          <p id="active-video-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+        </div>
+
+        <!-- 影片清單 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+              <h4 class="font-bold text-sm text-[#1E3A5F]">📺 影片清單與版本切換</h4>
+              <button onclick="CourseManager.open('media')" class="text-xs font-semibold text-amber-700 hover:text-amber-800">＋ 新增影片</button>
+            </div>
+            <div id="video-list" class="space-y-2.5 max-h-[440px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <div class="bg-[#FAF8F5] rounded-xl p-3.5 border border-slate-200/80 text-xs text-slate-600 space-y-1">
+            <div class="font-bold text-[#1E3A5F]">💡 NotebookLM 影片小提示</div>
+            <p class="leading-relaxed">若影片檔案較大（超過 50MB）準備發布至 GitHub Pages，建議先上傳至 YouTube（設為不公開）或 Google 雲端硬碟，再將網址貼進「設定路徑／網址」即可直接嵌入播放。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁二：語音摘要 ==================== -->
+    <section id="tab-audio" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Audio Overview</span>
+              <span id="audio-module-badge" class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full"></span>
+              <span id="audio-source-badge" class="text-[11px] font-medium px-2 py-0.5 rounded-full hidden"></span>
+            </div>
+            <h3 id="audio-title" class="text-xl font-bold text-[#1E3A5F]">語音摘要</h3>
+            <p id="audio-desc" class="text-sm text-slate-600"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="cursor-pointer px-3.5 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-semibold transition">
+              📂 載入本機音訊 (.mp3/.wav/.m4a/.mp4)
+              <input type="file" accept="audio/*,video/mp4,.mp3,.wav,.m4a,.mp4" class="hidden" onchange="App.uploadLocalMedia('audio', event)" />
+            </label>
+            <button onclick="App.toggleAudioUrlPanel()"
+              class="px-3.5 py-2 rounded-lg bg-[#1E3A5F] hover:bg-[#152A45] text-white text-xs font-semibold transition">
+              🔗 設定路徑／網址播放
+            </button>
+            <button onclick="CourseManager.open('media')"
+              class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+              ⚙️ 管理語音集數
+            </button>
+          </div>
+        </div>
+
+        <!-- 快速設定語音路徑／網路串流網址面板 -->
+        <div id="audio-url-panel" class="hidden bg-amber-50/70 rounded-xl p-4 border border-amber-200 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="audio-url-input" class="text-xs font-bold text-amber-900">
+              🔗 輸入語音相對路徑、音檔直連網址，或 Podcast 網頁／嵌入碼
+            </label>
+            <button onclick="App.toggleAudioUrlPanel(false)" class="text-xs text-slate-500 hover:text-slate-700">✕ 收合</button>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="audio-url-input" type="text"
+              placeholder="例：podcast/xxx.m4a、https://open.spotify.com/episode/...、Apple Podcasts、Firstory、SoundOn、Google 雲端或 iframe 嵌入碼"
+              class="flex-1 rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs sm:text-sm font-mono focus:outline-none focus:border-[#1E3A5F]" />
+            <button onclick="App.applyAudioUrl()"
+              class="px-4 py-2 rounded-lg bg-[#D97706] hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold transition shrink-0">
+              ▶ 套用並播放
+            </button>
+          </div>
+          <p class="text-[11px] text-amber-900/80 leading-relaxed">
+            自動支援：MP3 / WAV / M4A / MP4 音檔網址、Spotify、Apple Podcasts、Firstory、SoundOn、SoundCloud、Google 雲端硬碟、YouTube，以及直接貼上平台的 <code class="bg-white/80 px-1 rounded">&lt;iframe&gt;</code> 嵌入碼。
+          </p>
+        </div>
+
+        <!-- 多集語音切換清單（超過 1 集自動顯示） -->
+        <div id="audio-list-wrap" class="hidden space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold text-[#1E3A5F]">🎙️ 選擇 Podcast 集數（共 <span id="audio-count">0</span> 集）</h4>
+            <span class="text-[11px] text-slate-400">點選集數立即切換播放</span>
+          </div>
+          <div id="audio-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-[240px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- 播放器與倍速控制（支援 Podcast 封面圖與網頁嵌入播放） -->
+        <div class="bg-[#FAF8F5] rounded-xl p-5 border border-slate-200 flex flex-col sm:flex-row gap-5 items-center sm:items-stretch">
+          <div id="audio-cover-wrap" class="hidden w-44 sm:w-48 shrink-0 space-y-2">
+            <img id="audio-cover-img" src="" alt="語音摘要封面"
+              onclick="App.openAudioCoverLightbox()"
+              class="w-full aspect-square object-cover rounded-xl border border-amber-200/80 shadow-sm cursor-zoom-in hover:opacity-95 transition" />
+            <label class="w-full cursor-pointer py-1.5 px-2.5 rounded-lg bg-white hover:bg-amber-50 text-[#1E3A5F] border border-slate-200 hover:border-amber-300 text-xs font-semibold transition flex items-center justify-center gap-1">
+              <span>🖼️</span><span>更換新圖</span>
+              <input type="file" accept="image/*" class="hidden" onchange="App.uploadActiveAudioCover(event)" />
+            </label>
+          </div>
+
+          <div class="flex-1 w-full flex flex-col justify-center space-y-4 min-w-0">
+            <audio id="audio-player" controls class="w-full hidden"></audio>
+
+            <!-- 外部 Podcast／網頁嵌入播放器 -->
+            <div id="audio-embed-wrap" class="hidden space-y-2.5">
+              <iframe id="audio-iframe" class="w-full rounded-xl border border-slate-200 bg-white"
+                style="height: 232px;"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy" allowfullscreen></iframe>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span id="audio-embed-hint" class="text-slate-500">已透過網頁播放器內嵌串流</span>
+                <a id="audio-external-link" href="#" target="_blank" rel="noopener"
+                  class="px-3 py-1 rounded-lg bg-white hover:bg-slate-100 text-[#1E3A5F] border border-slate-200 font-semibold transition">
+                  ↗ 新分頁開啟原始網頁
+                </a>
+              </div>
+            </div>
+
+            <div id="audio-controls-bar" class="hidden flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200/70">
+              <div class="flex items-center gap-2">
+                <button onclick="App.seekAudio(-15)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">⏪ 倒退 15 秒</button>
+                <button onclick="App.seekAudio(15)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">⏩ 快進 15 秒</button>
+              </div>
+              <div class="flex items-center gap-1.5 text-xs">
+                <span class="text-slate-500 font-medium mr-1">播放倍速：</span>
+                <button onclick="App.setAudioSpeed(0.75)" data-speed="0.75" class="speed-btn px-2 py-1 rounded-md border border-slate-200 bg-white text-slate-600 font-semibold">0.75x</button>
+                <button onclick="App.setAudioSpeed(1)" data-speed="1" class="speed-btn is-active px-2 py-1 rounded-md border border-slate-200 bg-white text-slate-600 font-semibold">1x</button>
+                <button onclick="App.setAudioSpeed(1.25)" data-speed="1.25" class="speed-btn px-2 py-1 rounded-md border border-slate-200 bg-white text-slate-600 font-semibold">1.25x</button>
+                <button onclick="App.setAudioSpeed(1.5)" data-speed="1.5" class="speed-btn px-2 py-1 rounded-md border border-slate-200 bg-white text-slate-600 font-semibold">1.5x</button>
+                <button onclick="App.setAudioSpeed(2)" data-speed="2" class="speed-btn px-2 py-1 rounded-md border border-slate-200 bg-white text-slate-600 font-semibold">2x</button>
+              </div>
+            </div>
+
+            <div id="audio-placeholder" class="text-center py-5 text-slate-500 space-y-2">
+              <div class="text-3xl">🎧</div>
+              <p class="text-sm font-semibold text-slate-700">尚未載入此語音摘要音檔</p>
+              <p class="text-xs text-slate-500">可點擊上方「📂 載入本機音訊」上傳檔案，或點「🔗 設定路徑／網址播放」直接貼上 Podcast 網頁連結或音檔路徑（<code id="audio-folder-hint" class="bg-slate-200/70 px-1.5 py-0.5 rounded">assets/max-muller/audio/</code>）。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 搭配聆聽：課程核心學習單元 -->
+        <div class="space-y-3 pt-2">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm text-[#1E3A5F]">📖 搭配聆聽：本課程核心學習單元導讀</h4>
+            <button onclick="CourseManager.open('modules')" class="text-xs font-semibold text-amber-700 hover:text-amber-800">＋ 編輯／新增單元</button>
+          </div>
+          <div id="module-outline-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁三：課程簡報 ==================== -->
+    <section id="tab-slides" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        <!-- 簡報清單側欄 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+            <h4 class="font-bold text-sm text-[#1E3A5F]">📑 簡報清單</h4>
+            <button onclick="CourseManager.open('media')" class="text-xs font-semibold text-amber-700 hover:text-amber-800">＋ 新增簡報</button>
+          </div>
+          <div id="slides-list" class="space-y-2"></div>
+          <div class="bg-[#FAF8F5] rounded-xl p-3 border border-slate-200/70 text-xs text-slate-500 leading-relaxed">
+            支援 <strong class="text-slate-700">PDF 簡報檔</strong>（本機載入或放置於 <code id="slides-folder-hint" class="text-[11px]">assets/max-muller/slides/</code>），也支援貼上 <strong class="text-slate-700">Google 簡報 / Canva</strong> 嵌入網址。
+          </div>
+        </div>
+
+        <!-- 簡報主檢視器 -->
+        <div class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 id="active-slide-title" class="font-bold text-lg text-[#1E3A5F]">課程簡報</h3>
+              <p id="active-slide-desc" class="text-xs text-slate-500 mt-0.5"></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-semibold transition">
+                📂 載入本機 PDF
+                <input type="file" accept="application/pdf" class="hidden" onchange="App.uploadLocalMedia('slide', event)" />
+              </label>
+              <a id="slide-open-link" href="#" target="_blank" rel="noopener"
+                class="hidden px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                ↗ 新分頁開啟
+              </a>
+              <a id="slide-download-link" href="#" download
+                class="hidden px-3 py-1.5 rounded-lg bg-[#1E3A5F] hover:bg-[#152A45] text-white text-xs font-semibold transition">
+                ⬇ 下載簡報
+              </a>
+            </div>
+          </div>
+
+          <div class="h-[540px] bg-slate-100 rounded-xl overflow-hidden border border-slate-200 flex items-center justify-center">
+            <iframe id="slide-viewer" class="w-full h-full hidden border-0" allowfullscreen></iframe>
+            <div id="slide-placeholder" class="text-center p-6 text-slate-500 space-y-2.5 max-w-md">
+              <div class="text-4xl">📊</div>
+              <p class="text-sm font-semibold text-slate-700">尚未載入此課程簡報</p>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                請點右上角「📂 載入本機 PDF」即時預覽（支援重整保留），或至「課程管理與抽換」設定 PDF 檔案路徑或 Google 簡報網址。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁四：互動心智圖 ==================== -->
+    <section id="tab-mindmap" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">NotebookLM Mind Map</span>
+              <span id="mindmap-source-badge" class="text-[11px] font-medium px-2 py-0.5 rounded-full hidden"></span>
+            </div>
+            <h3 id="active-mindmap-title" class="font-bold text-lg text-[#1E3A5F] mt-1">互動心智圖</h3>
+            <p id="active-mindmap-desc" class="text-xs text-slate-500 mt-0.5"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-semibold transition">
+              📂 載入本機心智圖 (HTML / PNG / JPG / SVG)
+              <input type="file" accept="image/*,.html,.htm,text/html" class="hidden" onchange="App.uploadLocalMedia('mindmap', event)" />
+            </label>
+            <button onclick="CourseManager.open('media')"
+              class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+              ⚙️ 管理心智圖
+            </button>
+          </div>
+        </div>
+
+        <!-- 多張心智圖切換列 -->
+        <div id="mindmap-list" class="flex flex-wrap gap-2 hidden"></div>
+
+        <!-- 互動縮放工具列 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#FAF8F5] px-3.5 py-2 rounded-xl border border-slate-200">
+          <div id="mindmap-image-controls" class="flex items-center gap-1.5">
+            <button onclick="App.zoomMindmap(-0.2)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700" title="縮小">➖ 縮小</button>
+            <span id="mindmap-zoom-label" class="px-2.5 py-1 text-xs font-mono font-bold text-[#1E3A5F] min-w-[56px] text-center">100%</span>
+            <button onclick="App.zoomMindmap(0.2)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700" title="放大">➕ 放大</button>
+            <button onclick="App.resetMindmapView()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">🎯 重設視角</button>
+          </div>
+          <div id="mindmap-html-hint" class="hidden text-xs font-semibold text-emerald-700 flex items-center gap-1.5">
+            <span>🧩</span><span>互動 HTML 心智圖模式：可直接在下方畫布點擊節點展開、縮放與操作</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="mindmap-drag-hint" class="text-[11px] text-slate-400 hidden sm:inline">滑鼠滾輪可縮放 · 按住左鍵可拖曳平移</span>
+            <a id="mindmap-open-link" href="#" target="_blank" rel="noopener" class="hidden px-3 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold">↗ 新分頁開啟</a>
+            <button id="mindmap-fullscreen-btn" onclick="App.openMindmapLightbox()" class="hidden px-3 py-1 rounded-lg bg-[#1E3A5F] hover:bg-[#152A45] text-white text-xs font-semibold">⛶ 全螢幕檢視</button>
+          </div>
+        </div>
+
+        <!-- 可拖曳縮放畫布（支援圖片與互動 HTML 心智圖） -->
+        <div id="mindmap-stage" class="mindmap-stage h-[580px] rounded-xl overflow-hidden border border-slate-200 flex items-center justify-center relative">
+          <img id="mindmap-img" src="" alt="NotebookLM 互動心智圖" class="max-w-[92%] max-h-[92%] object-contain hidden select-none" draggable="false" />
+          <iframe id="mindmap-iframe" class="w-full h-full hidden border-0 bg-white" title="互動 HTML 心智圖"></iframe>
+          <div id="mindmap-placeholder" class="text-center p-6 text-slate-500 space-y-2.5 max-w-md pointer-events-auto">
+            <div class="text-4xl">🧠</div>
+            <p class="text-sm font-semibold text-slate-700">尚未載入心智圖檔案</p>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              支援載入 <strong class="text-slate-600">互動 HTML 心智圖（.html）</strong> 或圖片檔（PNG / JPG / SVG）；點擊右上角「📂 載入本機心智圖」即可立即檢視操作，發布時放入 <code id="mindmap-folder-hint" class="bg-slate-200/70 px-1.5 py-0.5 rounded">assets/max-muller/mindmap/</code> 即可永久顯示。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁五：檔案與論文分享區 ==================== -->
+    <section id="tab-papers" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-xl font-bold text-[#1E3A5F]">📚 相關檔案與論文分享區</h3>
+            <p class="text-xs text-slate-500 mt-0.5">整合課程講義、經典文獻、學術論文 PDF 與外部參考連結，支援分類檢索、線上預覽與下載</p>
+          </div>
+          <button onclick="CourseManager.open('papers')"
+            class="px-4 py-2 rounded-xl bg-[#D97706] hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold transition shadow-sm flex items-center gap-1.5">
+            <span>➕</span><span>新增檔案／論文分享</span>
+          </button>
+        </div>
+
+        <!-- 篩選與搜尋列 -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div id="paper-category-filters" class="flex flex-wrap gap-1.5">
+            <!-- JS 動態生成 -->
+          </div>
+          <div class="relative w-full sm:w-64">
+            <input id="paper-search-input" type="text" oninput="App.renderPapers()" placeholder="🔍 搜尋標題、作者或說明..."
+              class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:border-[#1E3A5F]" />
+          </div>
+        </div>
+
+        <!-- 快速拖曳上傳區 -->
+        <div id="paper-dropzone"
+          class="dropzone rounded-xl border-2 border-dashed border-slate-300 bg-[#FAF8F5] px-4 py-4 text-center transition">
+          <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-600">
+            <span>📎 將論文 PDF、講義或參考檔案拖曳至此快速加入本機分享清單，或</span>
+            <label class="cursor-pointer font-bold text-amber-700 hover:text-amber-800 underline">
+              點此選擇檔案
+              <input type="file" multiple class="hidden" onchange="App.quickUploadPapers(event)" />
+            </label>
+            <span class="text-slate-400">（若要發布至網路共享，建議將檔案放入 <code id="papers-folder-hint" class="bg-slate-200/70 px-1 rounded">assets/max-muller/papers/</code> 並以相對路徑或雲端連結新增）</span>
+          </div>
+        </div>
+
+        <!-- 論文與檔案卡片清單 -->
+        <div id="papers-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁六：蘇格拉底提問卡（串接既有遊戲網頁） ==================== -->
+    <section id="tab-socratic" class="tab-panel hidden space-y-5">
+      <div id="socratic-container" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">互動遊戲模組整合</span>
+              <span id="socratic-source-badge" class="text-[11px] font-medium px-2 py-0.5 rounded-full hidden"></span>
+            </div>
+            <h3 id="socratic-title" class="text-xl font-bold text-[#1E3A5F]">蘇格拉底式提問卡遊戲</h3>
+            <p id="socratic-desc" class="text-xs sm:text-sm text-slate-600"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-semibold transition">
+              📂 載入本機提問卡 HTML
+              <input type="file" accept=".html,.htm,text/html" class="hidden" onchange="App.uploadLocalSocraticHtml(event)" />
+            </label>
+            <button onclick="CourseManager.open('media')"
+              class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+              🔗 設定遊戲路徑／網址
+            </button>
+            <button id="socratic-fullscreen-btn" onclick="App.toggleSocraticFullscreen()"
+              class="hidden px-3 py-1.5 rounded-lg bg-[#1E3A5F] hover:bg-[#152A45] text-white text-xs font-semibold transition">
+              ⛶ 全螢幕切換
+            </button>
+            <a id="socratic-external-link" href="#" target="_blank" rel="noopener"
+              class="hidden px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+              ↗ 新分頁遊玩
+            </a>
+          </div>
+        </div>
+
+        <!-- 遊戲嵌入框架 -->
+        <div id="socratic-frame-wrap" class="min-h-[600px] h-[72vh] bg-[#FAF8F5] rounded-xl overflow-hidden border border-slate-200 flex items-center justify-center">
+          <iframe id="socratic-iframe" class="w-full h-full hidden border-0 bg-white" title="蘇格拉底式提問卡遊戲"></iframe>
+
+          <!-- 尚未串接時的清楚引導畫面 -->
+          <div id="socratic-placeholder" class="p-8 max-w-2xl w-full space-y-6">
+            <div class="text-center space-y-2">
+              <div class="text-5xl">🃏</div>
+              <h4 class="text-lg font-bold text-[#1E3A5F]">準備串接你已製作好的「蘇格拉底式提問卡」遊戲網頁</h4>
+              <p class="text-sm text-slate-600">支援三種掛載方式，無須修改原有提問卡程式碼即可無縫整合至此分頁：</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-left">
+              <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-1.5">
+                <div class="text-xs font-bold text-amber-700">方式一：放進教材資料夾（推薦發布用）</div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  將既有的提問卡 HTML（如 <code class="bg-slate-100 px-1 rounded">index.html</code>）複製到
+                  <code id="socratic-folder-hint" class="bg-slate-100 px-1 rounded break-all">assets/max-muller/socratic-cards/</code>，再於「🔗 設定遊戲路徑／網址」填入相對路徑即可。
+                </p>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-1.5">
+                <div class="text-xs font-bold text-[#1E3A5F]">方式二：貼上線上網址</div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  若你的提問卡已經部署在 GitHub Pages、Netlify 或其他網頁空間，直接貼上 <code class="bg-slate-100 px-1 rounded">https://...</code> 網址就能立即嵌入遊玩。
+                </p>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-1.5">
+                <div class="text-xs font-bold text-emerald-700">方式三：本機立即載入試玩</div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  直接點擊上方「📂 載入本機提問卡 HTML」，選擇你電腦裡的單一 HTML 遊戲檔，馬上在分頁中試玩並自動記憶於本機瀏覽器。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="border-t border-slate-200/80 bg-white/60 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span>📜 宗教學大師互動課程平台 · 支援 NotebookLM 多媒體教材與模組化課程抽換</span>
+      <span id="footer-course-count">目前共載入 1 位宗教學大師課程</span>
+    </div>
+  </footer>
+
+  <!-- ==================== 教師課程管理與抽換中心 Modal ==================== -->
+  <div id="modal-manager" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl flex flex-col max-h-[92vh] overflow-hidden border border-slate-200">
+      <!-- Modal 標頭 -->
+      <div class="bg-[#1E3A5F] text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold">🛠️ 教師課程管理與大師抽換中心</h3>
+          <p class="text-xs text-amber-200/90 mt-0.5">在此新增不同宗教學大師、管理各類教材路徑與檔案，完成後一鍵匯出即可發布分享</p>
+        </div>
+        <button onclick="CourseManager.close()" class="w-8 h-8 rounded-lg hover:bg-white/15 flex items-center justify-center text-xl leading-none">&times;</button>
+      </div>
+
+      <!-- 管理分頁標籤 -->
+      <div class="px-6 pt-3 pb-3 bg-slate-50 border-b border-slate-200 flex flex-wrap gap-2 shrink-0">
+        <button onclick="CourseManager.switchTab('courses')" data-mgr-tab="courses" class="mgr-tab-btn is-active px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">👤 大師與課程抽換</button>
+        <button onclick="CourseManager.switchTab('modules')" data-mgr-tab="modules" class="mgr-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">📖 學習單元管理</button>
+        <button onclick="CourseManager.switchTab('media')" data-mgr-tab="media" class="mgr-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">🎬 影音・簡報・心智圖・提問卡</button>
+        <button onclick="CourseManager.switchTab('papers')" data-mgr-tab="papers" class="mgr-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">📚 檔案與論文管理</button>
+        <button onclick="CourseManager.switchTab('publish')" data-mgr-tab="publish" class="mgr-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">🚀 匯出與發布中心</button>
+      </div>
+
+      <!-- Modal 捲動內容區 -->
+      <div id="manager-body" class="p-6 overflow-y-auto flex-1 space-y-6">
+        <!-- 由 js/manager.js 動態渲染 -->
+      </div>
+
+      <!-- Modal 底部確定儲存列 -->
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div id="manager-save-status" class="text-xs font-semibold text-emerald-700 flex items-center gap-1.5">
+          <span>🟢</span><span>目前設定已同步儲存</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="CourseManager.saveAllChanges(false)"
+            class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+            <span>✅</span><span>確定儲存</span>
+          </button>
+          <button type="button" onclick="CourseManager.saveAllChanges(true)"
+            class="px-4 py-2 rounded-xl bg-[#1E3A5F] hover:bg-[#152A45] text-white text-xs sm:text-sm font-semibold transition">
+            💾 確定儲存並關閉
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 檔案線上預覽燈箱 Modal ==================== -->
+  <div id="modal-preview" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-5xl w-full h-[88vh] shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-3 bg-[#1E3A5F] text-white flex items-center justify-between gap-3 shrink-0">
+        <h4 id="preview-modal-title" class="font-bold text-sm sm:text-base truncate">檔案預覽</h4>
+        <div class="flex items-center gap-2 shrink-0">
+          <label id="preview-modal-replace-cover" class="hidden cursor-pointer px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+            🖼️ 更換新圖
+            <input type="file" accept="image/*" class="hidden" onchange="App.uploadActiveAudioCover(event)" />
+          </label>
+          <a id="preview-modal-open" href="#" target="_blank" rel="noopener" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold">↗ 新分頁開啟原圖</a>
+          <a id="preview-modal-download" href="#" download class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold">⬇ 下載</a>
+          <button onclick="App.closePreviewModal()" class="w-8 h-8 rounded-lg hover:bg-white/15 text-xl leading-none">&times;</button>
+        </div>
+      </div>
+      <div id="preview-modal-body" class="flex-1 bg-slate-100 overflow-auto flex items-center justify-center p-2"></div>
+    </div>
+  </div>
+
+  <!-- Toast 通知容器 -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- 載入腳本：先資料，再儲存引擎、核心應用與管理後台 -->
+  <script src="data/courses.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/manager.js"></script>
+</body>
+</html>

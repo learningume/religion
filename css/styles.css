@@ -1,0 +1,157 @@
+/* 宗教學大師互動課程平台 — 客製樣式 */
+
+:root {
+  --ink-navy: #1E3A5F;
+  --parchment: #FAF8F5;
+  --amber-gold: #D97706;
+  --slate-ink: #1E293B;
+}
+
+body {
+  background-color: var(--parchment);
+  color: var(--slate-ink);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif-academic {
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+}
+
+/* 細緻羊皮紙質感漸層 */
+.hero-surface {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFFDF9 65%, #FEF9EE 100%);
+}
+
+/* 分頁按鈕狀態 */
+.tab-btn {
+  transition: all 0.18s ease;
+}
+
+.tab-btn.is-active {
+  background-color: var(--ink-navy);
+  color: #FFFFFF;
+  border-color: var(--ink-navy);
+  box-shadow: 0 4px 12px rgba(30, 58, 95, 0.18);
+}
+
+.tab-btn:not(.is-active) {
+  background-color: #FFFFFF;
+  color: #475569;
+  border-color: #E2E8F0;
+}
+
+.tab-btn:not(.is-active):hover {
+  background-color: #F8FAFC;
+  border-color: #CBD5E1;
+  color: var(--ink-navy);
+}
+
+/* 互動心智圖畫布 */
+.mindmap-stage {
+  background-color: #F8FAFC;
+  background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.mindmap-stage.is-image-mode {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.mindmap-stage.is-dragging {
+  cursor: grabbing;
+}
+
+#mindmap-img {
+  transform-origin: center center;
+  transition: transform 0.08s ease-out;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.mindmap-stage.is-dragging #mindmap-img {
+  transition: none;
+}
+
+/* 播放速度按鈕 */
+.speed-btn.is-active {
+  background-color: var(--ink-navy);
+  color: #FFFFFF;
+  border-color: var(--ink-navy);
+}
+
+/* 拖曳上傳區 */
+.dropzone.is-dragover {
+  border-color: var(--amber-gold);
+  background-color: #FFFBEB;
+}
+
+/* 蘇格拉底提問卡全螢幕覆蓋模式 */
+.socratic-fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 60 !important;
+  background: #FFFFFF;
+  border-radius: 0 !important;
+  padding: 1rem !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.socratic-fullscreen #socratic-frame-wrap {
+  flex: 1;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+/* 管理後台分頁 */
+.mgr-tab-btn.is-active {
+  background-color: var(--ink-navy);
+  color: #FFFFFF;
+}
+
+.mgr-tab-btn:not(.is-active) {
+  background-color: #F1F5F9;
+  color: #475569;
+}
+
+.mgr-tab-btn:not(.is-active):hover {
+  background-color: #E2E8F0;
+}
+
+/* Toast 動畫 */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast-item {
+  animation: toastIn 0.22s ease forwards;
+}
+
+/* 自訂捲軸 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}

@@ -1,0 +1,2392 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class=""><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>馬克斯·繆勒：蘇格拉底反問挑戰</title>
+  <style>
+    :root {
+      --bg: #FAF7F0;
+      --surface: #FFFDF9;
+      --surface-alt: #F4EFE6;
+      --ink: #1E293B;
+      --muted: #64748B;
+      --brand: #1B365D;
+      --brand-hover: #132847;
+      --accent: #C97A16;
+      --accent-hover: #A8640E;
+      --border: #E5DEC9;
+      --card-back: #FCF8EE;
+      --emerald-bg: rgba(16, 185, 129, 0.12);
+      --emerald-bd: rgba(16, 185, 129, 0.35);
+      --emerald-ink: #065F46;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-bd: rgba(245, 158, 11, 0.38);
+      --amber-ink: #92400E;
+      --rose-bg: rgba(244, 63, 94, 0.11);
+      --rose-bd: rgba(244, 63, 94, 0.35);
+      --rose-ink: #9F1239;
+      --purple-bg: rgba(168, 85, 247, 0.13);
+      --purple-ink: #6B21A8;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10);
+      --shadow-xl: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+    html.dark {
+      --bg: #0D1524;
+      --surface: #152136;
+      --surface-alt: #1C2B45;
+      --ink: #F1EDE4;
+      --muted: #9BAAC2;
+      --brand: #162947;
+      --brand-hover: #213B63;
+      --accent: #E09B3D;
+      --accent-hover: #C88326;
+      --border: #2A3D5C;
+      --card-back: #182740;
+      --emerald-ink: #6EE7B7;
+      --amber-ink: #FCD34D;
+      --rose-ink: #FDA4AF;
+      --purple-ink: #D8B4FE;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    h1, h2, h3, h4, p { margin: 0; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; border: 0; background: none; }
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .hidden { display: none !important; }
+    .serif { font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif; }
+    .muted { color: var(--muted); }
+    .accent-text { color: var(--accent); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    /* 版面與卡片 */
+    .container { max-width: 1024px; width: 100%; margin: 0 auto; padding: 0 16px; }
+    main.container { flex: 1; padding-top: 24px; padding-bottom: 36px; }
+    .stack > * + * { margin-top: 20px; }
+    .stack-sm > * + * { margin-top: 12px; }
+    .stack-xs > * + * { margin-top: 8px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    /* 頂部導覽列 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--brand);
+      color: #FAF7F0;
+      border-bottom: 1px solid rgba(224, 155, 61, 0.25);
+      box-shadow: var(--shadow-md);
+    }
+    .hdr-inner { padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand-btn { display: flex; align-items: center; gap: 10px; text-align: left; color: inherit; }
+    .brand-btn h1 { font-size: 17px; font-weight: 700; letter-spacing: 0.02em; }
+    .brand-btn p { font-size: 12px; color: rgba(253, 230, 138, 0.88); }
+    .hdr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+    /* 按鈕樣式 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 0.18s ease, opacity 0.18s ease, transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-lg { padding: 11px 18px; font-size: 14px; border-radius: 12px; }
+    .btn-brand { background: var(--brand); color: #FAF7F0; }
+    .btn-brand:hover { background: var(--brand-hover); }
+    .btn-accent { background: var(--accent); color: #FFFDF9; }
+    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-glass { background: rgba(255, 255, 255, 0.12); color: #FAF7F0; }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.22); }
+    .btn-danger-glass { background: rgba(255, 255, 255, 0.12); color: #FAF7F0; }
+    .btn-danger-glass:hover { background: rgba(225, 29, 72, 0.85); }
+    .btn-soft { background: var(--surface-alt); border: 1px solid var(--border); color: var(--ink); }
+    .btn-soft:hover { opacity: 0.85; }
+    .btn-surface { background: var(--surface); border: 1px solid var(--border); color: var(--ink); }
+    .btn-surface:hover { opacity: 0.85; }
+    .btn-amber { background: var(--amber-bg); border: 1px solid var(--amber-bd); color: var(--amber-ink); }
+    .btn-amber:hover { filter: brightness(0.96); }
+    .btn-emerald { background: var(--emerald-bg); border: 1px solid var(--emerald-bd); color: var(--emerald-ink); }
+    .btn-rose { background: var(--rose-bg); border: 1px solid var(--rose-bd); color: var(--rose-ink); }
+    .btn-full { width: 100%; justify-content: space-between; }
+
+    /* 徽章與進度條 */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-sq { border-radius: 6px; }
+    .badge-amber { background: var(--amber-bg); color: var(--amber-ink); }
+    .badge-emerald { background: var(--emerald-bg); color: var(--emerald-ink); }
+    .badge-purple { background: var(--purple-bg); color: var(--purple-ink); }
+    .badge-soft { background: var(--surface-alt); color: var(--muted); }
+    .bar-track { width: 100%; height: 7px; border-radius: 999px; overflow: hidden; background: var(--surface-alt); }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.35s ease; }
+
+    /* 首頁格線與主題卡片 */
+    .hero { padding: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+    .hero-copy { flex: 1 1 360px; }
+    .hero-copy h2 { font-size: 23px; margin: 8px 0 6px; line-height: 1.35; }
+    .hero-copy p { font-size: 14px; color: var(--muted); }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stats-card { padding: 16px 20px; }
+    .stats-nums { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+    .grid-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .cat-card {
+      padding: 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .cat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+    .cat-card h3 { font-size: 16px; margin-top: 8px; }
+    .cat-card p { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .cat-foot { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+    /* 翻牌挑戰區 */
+    .arena-wrap { max-width: 680px; margin: 0 auto; }
+    .perspective { perspective: 1200px; }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      transform-style: preserve-3d;
+      transition: transform 0.52s cubic-bezier(0.4, 0.2, 0.2, 1);
+      cursor: pointer;
+    }
+    .card-inner.flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-md);
+      background: var(--surface);
+      border: 2px solid var(--border);
+    }
+    .card-face.back {
+      transform: rotateY(180deg);
+      background: var(--card-back);
+      border-color: var(--accent);
+    }
+    .face-head { flex-shrink: 0; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .face-body {
+      flex: 1;
+      overflow-y: auto;
+      margin: 14px 0;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .face-foot { flex-shrink: 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; }
+    .q-label { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 8px; }
+    .q-text { font-size: 20px; font-weight: 700; line-height: 1.6; }
+    .a-text { font-size: 17px; font-weight: 500; line-height: 1.7; }
+    .hint-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-bd);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .rating-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; transition: opacity 0.2s ease; }
+    .rating-grid.disabled { opacity: 0.42; pointer-events: none; }
+    .rate-btn {
+      padding: 12px 10px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 2px solid transparent;
+    }
+    .rate-btn small { font-size: 11px; font-weight: 400; opacity: 0.85; }
+    .rate-btn.green { background: var(--emerald-bg); border-color: var(--emerald-bd); color: var(--emerald-ink); }
+    .rate-btn.yellow { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-ink); }
+    .rate-btn.red { background: var(--rose-bg); border-color: var(--rose-bd); color: var(--rose-ink); }
+
+    /* 回合結算 */
+    .summary-card { max-width: 560px; margin: 0 auto; padding: 32px 24px; text-align: center; }
+    .sum-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .sum-num { font-size: 28px; font-weight: 800; }
+
+    /* 彈窗與表單 */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(10, 18, 32, 0.62);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-panel {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-xl);
+      padding: 22px;
+      gap: 14px;
+    }
+    .modal-panel.narrow { max-width: 520px; }
+    .modal-head { flex-shrink: 0; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .modal-body { flex: 1; overflow-y: auto; padding-right: 4px; }
+    .close-x { font-size: 22px; line-height: 1; color: var(--muted); padding: 2px 6px; }
+    .field {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+    }
+    .field:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(201, 122, 22, 0.22); }
+    label.lbl { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .tabs { display: flex; gap: 6px; padding: 4px; border-radius: 11px; background: var(--surface-alt); border: 1px solid var(--border); }
+    .tab-btn { flex: 1; padding: 8px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .tab-btn.active { background: var(--surface); color: var(--accent); box-shadow: var(--shadow-sm); }
+    .item-row {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .cat-edit-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .danger-box { background: var(--rose-bg); border: 1px solid var(--rose-bd); border-radius: 12px; padding: 14px; }
+
+    /* 細緻捲軸與 Toast */
+    .scroll::-webkit-scrollbar { width: 6px; }
+    .scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 999px; }
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translate(-50%, 10px);
+      z-index: 60;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: var(--brand);
+      color: #FAF7F0;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 640px) {
+      .brand-btn p { display: none; }
+      .grid-2, .rating-grid { grid-template-columns: 1fr; }
+      .card-inner { height: 420px; }
+      .q-text { font-size: 18px; }
+      .a-text { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導覽列 -->
+  <header>
+    <div class="container hdr-inner">
+      <button type="button" class="brand-btn" onclick="goHome()">
+        <span style="font-size: 24px;">📜</span>
+        <div>
+          <h1 id="hdr-title" class="serif">馬克斯·繆勒：蘇格拉底反問挑戰</h1>
+          <p id="hdr-subtitle">透過 50 道反問，測出你對宗教學先驅的真實理解</p>
+        </div>
+      </button>
+      <div class="hdr-actions">
+        <button type="button" class="btn btn-accent btn-sm" onclick="openCardModal()">➕ 新增字卡</button>
+        <button type="button" class="btn btn-glass btn-sm" onclick="openManageModal('cards')">🗂️ 題庫管理</button>
+        <button type="button" class="btn btn-glass btn-sm" onclick="openDiagnosticModal()">📊 學習診斷</button>
+        <button type="button" class="btn btn-glass btn-sm" onclick="downloadOfflineApp()" title="將目前題庫打包成單一離線 HTML 檔下載">⬇️ 下載離線版</button>
+        <button type="button" id="btn-sound" class="btn btn-glass btn-sm" onclick="toggleSound()" title="切換音效">🔊</button>
+        <button type="button" id="btn-theme" class="btn btn-glass btn-sm" onclick="toggleTheme()" title="切換深淺模式">🌙</button>
+        <button type="button" class="btn btn-danger-glass btn-sm" onclick="resetProgress()" title="重置作答進度">🔄</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="container">
+
+    <!-- 畫面一：首頁大廳 -->
+    <section id="view-home" class="stack">
+      <div class="card hero">
+        <div class="hero-copy">
+          <span id="hero-tag" class="badge badge-amber">互動式學院字卡</span>
+          <h2 id="hero-title" class="serif">神話是古人編的故事，還是語言鬧的烏龍？</h2>
+          <p id="hero-desc">選擇主題循序闖關或隨機抽考；點擊「題庫管理」可線上編修題目、自訂課程主題，並支援 JSON／CSV 完整題庫與學習紀錄匯入匯出。</p>
+        </div>
+        <div class="hero-btns">
+          <button type="button" class="btn btn-brand btn-lg" onclick="startRandomChallenge()">🎲 隨機抽考（10 題）</button>
+          <button type="button" id="btn-home-weak" class="btn btn-amber btn-lg hidden" onclick="startWeaknessReview()">
+            🔥 重練錯題 (<span id="home-weak-count">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <div class="card stats-card stack-sm">
+        <div class="between">
+          <div class="stats-nums">
+            <span>總題數：<strong id="stat-total">50</strong> <span id="stat-custom-count" style="font-size:12px; color:var(--purple-ink);"></span></span>
+            <span>🟢 已掌握：<strong id="stat-mastered" style="color:var(--emerald-ink);">0</strong></span>
+            <span>🟡 模糊：<strong id="stat-fuzzy" style="color:var(--amber-ink);">0</strong></span>
+            <span>🔴 待加強：<strong id="stat-unknown" style="color:var(--rose-ink);">0</strong></span>
+          </div>
+          <div style="font-size:14px;" class="muted">
+            累積積分：<strong id="stat-score" class="accent-text" style="font-size:16px;">0</strong> 分
+          </div>
+        </div>
+        <div class="bar-track"><div id="stat-overall-bar" class="bar-fill" style="width:0%;"></div></div>
+      </div>
+
+      <div id="category-grid" class="grid-cats">
+          <div class="card cat-card" onclick="startCategory(0)">
+            <div>
+              <div class="between">
+                <span style="font-size:24px;">🏛️</span>
+                <span class="badge badge-soft">10 題</span>
+              </div>
+              <h3 class="serif">生平軌跡與時代舞台</h3>
+              <p>從德國德紹到牛津大學的時代與人脈</p>
+            </div>
+            <div class="cat-foot">
+              <div class="between" style="font-size:12px; margin-bottom:6px;">
+                <span class="muted">已掌握 0 / 10</span>
+                <strong class="accent-text">0%</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:0%;"></div></div>
+            </div>
+          </div>
+          <div class="card cat-card" onclick="startCategory(1)">
+            <div>
+              <div class="between">
+                <span style="font-size:24px;">📚</span>
+                <span class="badge badge-soft">10 題</span>
+              </div>
+              <h3 class="serif">求學歷程與思想養成</h3>
+              <p>萊比錫、柏林、巴黎與康德哲學影響</p>
+            </div>
+            <div class="cat-foot">
+              <div class="between" style="font-size:12px; margin-bottom:6px;">
+                <span class="muted">已掌握 0 / 10</span>
+                <strong class="accent-text">0%</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:0%;"></div></div>
+            </div>
+          </div>
+          <div class="card cat-card" onclick="startCategory(2)">
+            <div>
+              <div class="between">
+                <span style="font-size:24px;">✨</span>
+                <span class="badge badge-soft">10 題</span>
+              </div>
+              <h3 class="serif">宗教學核心理論與成就</h3>
+              <p>宗教科學、語言的疾病與單一主神教</p>
+            </div>
+            <div class="cat-foot">
+              <div class="between" style="font-size:12px; margin-bottom:6px;">
+                <span class="muted">已掌握 0 / 10</span>
+                <strong class="accent-text">0%</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:0%;"></div></div>
+            </div>
+          </div>
+          <div class="card cat-card" onclick="startCategory(3)">
+            <div>
+              <div class="between">
+                <span style="font-size:24px;">⚔️</span>
+                <span class="badge badge-soft">10 題</span>
+              </div>
+              <h3 class="serif">與其他理論的異同交鋒</h3>
+              <p>對戰泰勒、達爾文、惠特尼與杜爾凱姆</p>
+            </div>
+            <div class="cat-foot">
+              <div class="between" style="font-size:12px; margin-bottom:6px;">
+                <span class="muted">已掌握 0 / 10</span>
+                <strong class="accent-text">0%</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:0%;"></div></div>
+            </div>
+          </div>
+          <div class="card cat-card" onclick="startCategory(4)">
+            <div>
+              <div class="between">
+                <span style="font-size:24px;">🔍</span>
+                <span class="badge badge-soft">10 題</span>
+              </div>
+              <h3 class="serif">學術遺產與當代反思</h3>
+              <p>東方聖典、雅利安爭議與客觀性批判</p>
+            </div>
+            <div class="cat-foot">
+              <div class="between" style="font-size:12px; margin-bottom:6px;">
+                <span class="muted">已掌握 0 / 10</span>
+                <strong class="accent-text">0%</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:0%;"></div></div>
+            </div>
+          </div></div>
+    </section>
+
+    <!-- 畫面二：翻牌挑戰區 -->
+    <section id="view-arena" class="arena-wrap stack hidden">
+      <div class="between">
+        <button type="button" class="accent-text" style="font-size:14px; font-weight:600;" onclick="goHome()">← 返回大廳</button>
+        <div style="font-size:14px; font-weight:600;" class="muted truncate">
+          <span id="arena-title" style="color:var(--ink);">生平軌跡與時代舞台</span> · <span id="arena-progress">1 / 10</span>
+        </div>
+      </div>
+
+      <div class="bar-track"><div id="arena-progress-bar" class="bar-fill" style="width:10%;"></div></div>
+
+      <div class="perspective">
+        <div id="flashcard-inner" class="card-inner flipped" onclick="flipCard()">
+          <!-- 正面 -->
+          <div class="card-face">
+            <div class="face-head between">
+              <div class="row" style="gap:6px;">
+                <span id="card-category-badge" class="badge badge-sq badge-soft">生平軌跡與時代舞台</span>
+                <span id="card-difficulty-badge" class="badge badge-sq badge-amber">基礎</span>
+                <span id="card-custom-badge" class="badge badge-sq badge-purple hidden">自訂</span>
+              </div>
+              <span id="card-id-label" class="muted mono" style="font-size:12px;">#1</span>
+            </div>
+
+            <div class="face-body scroll">
+              <p class="q-label">蘇格拉底反問</p>
+              <h3 id="card-front-question" class="serif q-text">繆勒（1823–1900）出生於德意志邦聯的德紹，為什麼他父親的職業與母親的家族背景，對他日後在歐洲學界與政商界的人脈大有幫助？</h3>
+              <div id="card-hint-box" class="hint-box" onclick="event.stopPropagation()">想想浪漫派詩人與公國首相家族帶來的文化圈與政治圈資源。</div>
+            </div>
+
+            <div class="face-foot between" onclick="event.stopPropagation()">
+              <button type="button" class="btn btn-amber btn-sm" onclick="toggleHint()">
+                💡 <span id="hint-btn-text">收起線索</span> <kbd>H</kbd>
+              </button>
+              <span class="muted">點擊卡片或按 <kbd>Space</kbd> 翻面</span>
+            </div>
+          </div>
+
+          <!-- 背面 -->
+          <div class="card-face back">
+            <div class="face-head between">
+              <span class="badge badge-sq badge-emerald">核心解析</span>
+              <div class="row" style="gap:10px; font-size:12px;" onclick="event.stopPropagation()">
+                <button type="button" style="color:var(--accent); font-weight:600;" onclick="editCurrentCard()">✏️ 編輯此題</button>
+                <button type="button" style="color:var(--rose-ink); font-weight:600;" onclick="deleteCurrentCard()">🗑️ 刪除</button>
+              </div>
+            </div>
+
+            <div class="face-body scroll">
+              <p id="card-back-answer" class="a-text">父親威爾海姆·繆勒是知名浪漫派詩人（作品曾由舒伯特譜曲）並任宮廷圖書館員；母親來自曾任公國首相與教育改革家的巴澤多家族，使他自幼熟悉貴族與文化菁英。</p>
+            </div>
+
+            <div class="face-foot between muted">
+              <span>📖 參考出處：<strong id="card-source" style="color:var(--ink);">Davis &amp; Nicholls《穆勒的職業生涯與學術軌跡》</strong></span>
+              <span>點擊可翻回正面</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="rating-controls" class="rating-grid">
+        <button type="button" class="rate-btn green" onclick="rateCard('mastered')">
+          <span>🟢 我講得出邏輯</span><small>已掌握 (+2分) [1]</small>
+        </button>
+        <button type="button" class="rate-btn yellow" onclick="rateCard('fuzzy')">
+          <span>🟡 講不清，待會再測</span><small>延後重出 (+1分) [2]</small>
+        </button>
+        <button type="button" class="rate-btn red" onclick="rateCard('unknown')">
+          <span>🔴 完全沒概念</span><small>收入錯題 (+0分) [3]</small>
+        </button>
+      </div>
+    </section>
+
+    <!-- 畫面三：回合結算頁 -->
+    <section id="view-summary" class="hidden card summary-card stack">
+      <div style="font-size:40px;">🎓</div>
+      <div>
+        <h2 class="serif" style="font-size:24px;">本回合挑戰完成！</h2>
+        <p id="summary-subtitle" class="muted" style="font-size:14px; margin-top:4px;"></p>
+      </div>
+      <div class="box sum-grid">
+        <div><div id="sum-mastered" class="sum-num" style="color:var(--emerald-ink);">0</div><div class="muted" style="font-size:12px;">🟢 已掌握</div></div>
+        <div><div id="sum-fuzzy" class="sum-num" style="color:var(--amber-ink);">0</div><div class="muted" style="font-size:12px;">🟡 曾模糊</div></div>
+        <div><div id="sum-unknown" class="sum-num" style="color:var(--rose-ink);">0</div><div class="muted" style="font-size:12px;">🔴 待加強</div></div>
+      </div>
+      <div class="row" style="justify-content:center;">
+        <button type="button" class="btn btn-accent btn-lg" onclick="startWeaknessReview()">🔥 重練紅／黃牌</button>
+        <button type="button" class="btn btn-brand btn-lg" onclick="openDiagnosticModal()">📊 學習診斷</button>
+        <button type="button" class="btn btn-soft btn-lg" onclick="goHome()">返回大廳</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 彈窗一：新增／編輯字卡 -->
+  <div id="modal-card" class="modal hidden" onclick="if(event.target===this) closeModals()">
+    <div class="modal-panel narrow">
+      <div class="modal-head between">
+        <h3 id="card-modal-title" class="serif" style="font-size:18px;">✏️ 編輯字卡 (#1)</h3>
+        <button type="button" class="close-x" onclick="closeModals()">×</button>
+      </div>
+      <form id="card-form" class="modal-body scroll stack-sm" onsubmit="handleSaveCard(event)">
+        <input type="hidden" id="edit-card-id" value="1">
+        <div class="grid-2">
+          <div><label class="lbl">主題分類 *</label><select id="input-category" required="" class="field"><option value="生平軌跡與時代舞台">🏛️ 生平軌跡與時代舞台</option><option value="求學歷程與思想養成">📚 求學歷程與思想養成</option><option value="宗教學核心理論與成就">✨ 宗教學核心理論與成就</option><option value="與其他理論的異同交鋒">⚔️ 與其他理論的異同交鋒</option><option value="學術遺產與當代反思">🔍 學術遺產與當代反思</option></select></div>
+          <div>
+            <label class="lbl">題目難度 *</label>
+            <select id="input-difficulty" required="" class="field">
+              <option value="基礎">基礎</option><option value="進階">進階</option><option value="思辨">思辨</option>
+            </select>
+          </div>
+        </div>
+        <div><label class="lbl">正面：反問問題 *</label><textarea id="input-question" required="" rows="3" placeholder="輸入引導思考的反問問題..." class="field"></textarea></div>
+        <div><label class="lbl">💡 思考線索（選填）</label><input id="input-hint" type="text" placeholder="給學生的破題方向..." class="field"></div>
+        <div><label class="lbl">背面：核心解答 *</label><textarea id="input-answer" required="" rows="3" placeholder="輸入簡明扼要的核心觀念與解析..." class="field"></textarea></div>
+        <div><label class="lbl">📖 參考出處（選填）</label><input id="input-source" type="text" placeholder="例如：課堂講義 p.12" class="field"></div>
+        <div class="row" style="justify-content:flex-end; padding-top:4px;">
+          <button type="button" class="btn btn-soft" onclick="closeModals()">取消</button>
+          <button type="submit" class="btn btn-accent">儲存字卡</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 彈窗二：學習診斷 -->
+  <div id="modal-diagnostic" class="modal hidden" onclick="if(event.target===this) closeModals()">
+    <div class="modal-panel">
+      <div class="modal-head between">
+        <h3 class="serif" style="font-size:18px;">📊 學習診斷儀表板</h3>
+        <button type="button" class="close-x" onclick="closeModals()">×</button>
+      </div>
+      <div class="modal-body scroll stack-sm">
+        <div class="stack-xs">
+          <h4 style="font-size:14px;">各主題掌握度</h4>
+          <div id="diag-bars" class="stack-xs"></div>
+        </div>
+        <div class="stack-xs">
+          <div class="between">
+            <h4 style="font-size:14px;">紅／黃牌待加強清單</h4>
+            <button type="button" class="btn btn-amber btn-sm" onclick="closeModals(); startWeaknessReview();">🔥 立即重練錯題</button>
+          </div>
+          <div id="diag-weak-list" class="box scroll stack-xs" style="max-height:200px; overflow-y:auto; font-size:13px;"></div>
+        </div>
+      </div>
+      <div class="between" style="padding-top:12px; border-top:1px solid var(--border);">
+        <div class="row" style="gap:8px;">
+          <button type="button" class="btn btn-brand btn-sm" onclick="copyDiagnosticReport()">📋 複製診斷報告</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="exportProgress()">📤 匯出紀錄</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="$('import-progress-input').click()">📥 匯入紀錄</button>
+        </div>
+        <button type="button" class="btn btn-soft btn-sm" onclick="closeModals()">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈窗三：題庫與課程管理 -->
+  <div id="modal-manage" class="modal hidden" onclick="if(event.target===this) closeModals()">
+    <div class="modal-panel">
+      <div class="modal-head between">
+        <h3 class="serif" style="font-size:18px;">🗂️ 題庫與課程管理中心</h3>
+        <button type="button" class="close-x" onclick="closeModals()">×</button>
+      </div>
+
+      <div class="tabs">
+        <button type="button" data-tab="cards" class="tab-btn" onclick="switchManageTab('cards')">題目編修</button>
+        <button type="button" data-tab="io" class="tab-btn active" onclick="switchManageTab('io')">匯入／匯出與離線打包</button>
+        <button type="button" data-tab="course" class="tab-btn" onclick="switchManageTab('course')">課程與分類</button>
+      </div>
+
+      <!-- 分頁 1：題目編修 -->
+      <div id="tab-cards" class="modal-body scroll stack-sm hidden" style="min-height:300px;">
+        <div class="row">
+          <input id="manage-search" type="search" oninput="renderManageCards()" placeholder="搜尋題目、解答或出處..." class="field" style="flex:1 1 200px;">
+          <select id="manage-filter-cat" onchange="renderManageCards()" class="field" style="flex:0 1 190px;"><option value="">全部分類</option><option value="生平軌跡與時代舞台">🏛️ 生平軌跡與時代舞台</option><option value="求學歷程與思想養成">📚 求學歷程與思想養成</option><option value="宗教學核心理論與成就">✨ 宗教學核心理論與成就</option><option value="與其他理論的異同交鋒">⚔️ 與其他理論的異同交鋒</option><option value="學術遺產與當代反思">🔍 學術遺產與當代反思</option></select>
+        </div>
+        <div id="manage-card-list" class="stack-xs">
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#1</span>
+              <span class="badge badge-sq badge-soft">生平軌跡與時代舞台</span>
+              <span class="badge badge-sq badge-amber">基礎</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">繆勒（1823–1900）出生於德意志邦聯的德紹，為什麼他父親的職業與母親的家族背景，對他日後在歐洲學界與政商界的人脈大有幫助？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('1')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('1')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#2</span>
+              <span class="badge badge-sq badge-soft">生平軌跡與時代舞台</span>
+              <span class="badge badge-sq badge-amber">進階</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">1846 年繆勒決定從巴黎搬到倫敦，難道是因為英國的梵文研究比德國或法國更領先嗎？他非去倫敦不可的現實理由是什麼？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('2')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('2')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#3</span>
+              <span class="badge badge-sq badge-soft">生平軌跡與時代舞台</span>
+              <span class="badge badge-sq badge-amber">基礎</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">在倫敦期間，普魯士駐英大使本森（Baron von Bunsen）如何成為繆勒人生的關鍵推手？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('3')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('3')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#4</span>
+              <span class="badge badge-sq badge-soft">生平軌跡與時代舞台</span>
+              <span class="badge badge-sq badge-amber">進階</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">繆勒在牛津大學任教多年，為什麼早期在泰勒學院只是講師而非傳統學院院士（Fellow）？這反映當時牛津的什麼制度門檻？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('4')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('4')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#5</span>
+              <span class="badge badge-sq badge-soft">生平軌跡與時代舞台</span>
+              <span class="badge badge-sq badge-amber">進階</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">1860 年牛津大學「博登梵文教席」出缺，身為頂尖梵文學者的繆勒為何會落選？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('5')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('5')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#6</span>
+              <span class="badge badge-sq badge-soft">生平軌跡與時代舞台</span>
+              <span class="badge badge-sq badge-amber">基礎</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">既然沒拿到梵文教席，牛津大學後來用什麼方式肯定繆勒的學術地位？這個職位有什麼特別之處？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('6')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('6')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#7</span>
+              <span class="badge badge-sq badge-soft">生平軌跡與時代舞台</span>
+              <span class="badge badge-sq badge-amber">進階</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">1875 年繆勒為何突然宣布考慮辭去牛津教職，甚至引發英國各大報紙的輿論風波？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('7')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('7')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#8</span>
+              <span class="badge badge-sq badge-soft">生平軌跡與時代舞台</span>
+              <span class="badge badge-sq badge-amber">思辨</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">繆勒為何會受邀擔任「英國歌德學會」的首任會長？難道當時沒有比他更專精歌德文學的學者嗎？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('8')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('8')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#9</span>
+              <span class="badge badge-sq badge-soft">生平軌跡與時代舞台</span>
+              <span class="badge badge-sq badge-amber">基礎</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">在維多利亞時代的英國，為什麼繆勒的影響力能遠遠超出大學象牙塔，成為公眾人物？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('9')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('9')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#10</span>
+              <span class="badge badge-sq badge-soft">生平軌跡與時代舞台</span>
+              <span class="badge badge-sq badge-amber">基礎</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">英國小說家喬治·艾略特的名著《米德爾馬契》（Middlemarch）和我們討論宗教學的繆勒有什麼關係？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('10')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('10')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#11</span>
+              <span class="badge badge-sq badge-soft">求學歷程與思想養成</span>
+              <span class="badge badge-sq badge-amber">進階</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">1841 年繆勒進入萊比錫大學主修希臘文與拉丁文古典語文學，為什麼他後來卻形容這段訓練像「反芻」？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('11')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('11')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#12</span>
+              <span class="badge badge-sq badge-soft">求學歷程與思想養成</span>
+              <span class="badge badge-sq badge-amber">思辨</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">在萊比錫大學期間，繆勒面對當時風靡學界的黑格爾哲學，是如何找到「解毒劑」的？這如何引導他走向語言科學？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('12')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('12')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#13</span>
+              <span class="badge badge-sq badge-soft">求學歷程與思想養成</span>
+              <span class="badge badge-sq badge-amber">基礎</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">繆勒曾舉過哪個拉丁詞彙的演變，來說明「哲學概念必須從語源學來追查」？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('13')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('13')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#14</span>
+              <span class="badge badge-sq badge-soft">求學歷程與思想養成</span>
+              <span class="badge badge-sq badge-amber">進階</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">為什麼十九世紀的德國學界（包括繆勒）會對「梵文」如此狂熱，甚至認為這能幫人更理解《聖經》？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('14')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('14')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#15</span>
+              <span class="badge badge-sq badge-soft">求學歷程與思想養成</span>
+              <span class="badge badge-sq badge-amber">進階</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">離開萊比錫後，繆勒為何特地前往柏林停留六個月？他在那裡接觸了哪些關鍵學術人物與資源？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('15')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('15')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#16</span>
+              <span class="badge badge-sq badge-soft">求學歷程與思想養成</span>
+              <span class="badge badge-sq badge-amber">基礎</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">在巴黎師事法蘭西學院的歐仁·布爾努夫（Eugène Burnouf）時，這位老師給了他什麼關鍵的研究轉折？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('16')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('16')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#17</span>
+              <span class="badge badge-sq badge-soft">求學歷程與思想養成</span>
+              <span class="badge badge-sq badge-amber">思辨</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">繆勒稱康德的《純粹理性批判》是他「一生的伴侶」，並將其譯成英文。這位語文學家為什麼這麼執著於推廣康德？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('17')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('17')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#18</span>
+              <span class="badge badge-sq badge-soft">求學歷程與思想養成</span>
+              <span class="badge badge-sq badge-amber">基礎</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">《宗教學概論》形容繆勒「深受浪漫主義精神的影響」，這點如何體現在他的寫作風格與對研究者的要求上？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('18')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('18')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#19</span>
+              <span class="badge badge-sq badge-soft">求學歷程與思想養成</span>
+              <span class="badge badge-sq badge-amber">基礎</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">十九世紀被稱為「印度日耳曼語言學的黃金時代」，這個知識背景如何直接決定了繆勒研究宗教的方法？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('19')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('19')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#20</span>
+              <span class="badge badge-sq badge-soft">求學歷程與思想養成</span>
+              <span class="badge badge-sq badge-amber">思辨</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">在《宗教學入門》和《宗教學概論》這類導論教材中，對繆勒早年求學細節幾乎隻字未提，這對我們查考學術資料有什麼提醒？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('20')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('20')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#21</span>
+              <span class="badge badge-sq badge-soft">宗教學核心理論與成就</span>
+              <span class="badge badge-sq badge-amber">基礎</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">繆勒借用歌德的話提出宗教學名言：「只知其一，一無所知」。這句話在 1860 年代的歐洲是在反對誰？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('21')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('21')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#22</span>
+              <span class="badge badge-sq badge-soft">宗教學核心理論與成就</span>
+              <span class="badge badge-sq badge-amber">進階</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">1860 年代繆勒呼籲建立一門獨立的「宗教科學」，他為什麼把這門新學科比擬為「地質學」？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('22')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('22')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#23</span>
+              <span class="badge badge-sq badge-soft">宗教學核心理論與成就</span>
+              <span class="badge badge-sq badge-amber">進階</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">如果有人說繆勒的理論就是「古人直接崇拜太陽、天空等自然力量本身」，為什麼這是一種歪曲？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('23')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('23')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#24</span>
+              <span class="badge badge-sq badge-soft">宗教學核心理論與成就</span>
+              <span class="badge badge-sq badge-amber">基礎</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">在繆勒看來，古人面對閃亮的天空、太陽或黑夜時，內心最初會產生什麼樣的「核心感情」？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('24')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('24')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#25</span>
+              <span class="badge badge-sq badge-soft">宗教學核心理論與成就</span>
+              <span class="badge badge-sq badge-amber">進階</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">既然動物也有感官，為什麼動物沒有發展出宗教？在繆勒眼中，古人是用「哪一種語言」將自然現象變成超自然物的？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('25')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('25')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#26</span>
+              <span class="badge badge-sq badge-soft">宗教學核心理論與成就</span>
+              <span class="badge badge-sq badge-amber">進階</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">什麼是「語言的疾病」（Disease of Language）？為什麼繆勒說神話其實是一種「退化」？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('26')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('26')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#27</span>
+              <span class="badge badge-sq badge-soft">宗教學核心理論與成就</span>
+              <span class="badge badge-sq badge-amber">基礎</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">請說明梵文的 Dyaus（天／日光）與拉丁文 deus、英語 deity 之間有什麼語源關係？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('27')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('27')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#28</span>
+              <span class="badge badge-sq badge-soft">宗教學核心理論與成就</span>
+              <span class="badge badge-sq badge-amber">思辨</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">為什麼古希臘文與梵文的「文法性別」在繆勒眼裡，是催生神話與神祇人格化的推手？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('28')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('28')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#29</span>
+              <span class="badge badge-sq badge-soft">宗教學核心理論與成就</span>
+              <span class="badge badge-sq badge-amber">進階</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">繆勒杜撰了「單一主神教」（Henotheismus／輪換主神教）來解釋印度吠陀宗教。它和「一神論」有什麼根本差別？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('29')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('29')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#30</span>
+              <span class="badge badge-sq badge-soft">宗教學核心理論與成就</span>
+              <span class="badge badge-sq badge-amber">思辨</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">當代宗教學者使用「單一主神教」這個詞時，意思和繆勒當初的定義一樣嗎？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('30')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('30')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#31</span>
+              <span class="badge badge-sq badge-soft">與其他理論的異同交鋒</span>
+              <span class="badge badge-sq badge-amber">進階</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">教會史學家哈納克曾說：「知道這一宗教（基督宗教），也就知道所有的宗教。」這句話為什麼是針對繆勒而發的？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('31')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('31')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#32</span>
+              <span class="badge badge-sq badge-soft">與其他理論的異同交鋒</span>
+              <span class="badge badge-sq badge-amber">進階</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">同樣都把「依賴感」視為宗教的情感核心，繆勒和施萊爾馬赫（Schleiermacher）的切入點有什麼不同？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('32')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('32')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#33</span>
+              <span class="badge badge-sq badge-soft">與其他理論的異同交鋒</span>
+              <span class="badge badge-sq badge-amber">基礎</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">傳統的「大自然象徵說」和繆勒的「自然神話學」都在談神話與自然，兩者最大的差別在哪裡？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('33')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('33')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#34</span>
+              <span class="badge badge-sq badge-soft">與其他理論的異同交鋒</span>
+              <span class="badge badge-sq badge-amber">進階</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">英國人類學家泰勒提出「萬物有靈論」，繆勒與泰勒在「人類宗教是進步還是退化」這件事上，立場如何完全相反？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('34')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('34')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#35</span>
+              <span class="badge badge-sq badge-soft">與其他理論的異同交鋒</span>
+              <span class="badge badge-sq badge-amber">思辨</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">泰勒曾稱讚繆勒的語言學，但他在「語言的起源」上卻批判繆勒「落後於科學方法」。泰勒不滿繆勒的哪一點？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('35')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('35')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#36</span>
+              <span class="badge badge-sq badge-soft">與其他理論的異同交鋒</span>
+              <span class="badge badge-sq badge-amber">進階</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">繆勒在 1873 年挑戰達爾文的《人類的由來》，他用哪一條界線試圖證明「人類不可能由動物演化而來」？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('36')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('36')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#37</span>
+              <span class="badge badge-sq badge-soft">與其他理論的異同交鋒</span>
+              <span class="badge badge-sq badge-amber">思辨</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">美國語言學家惠特尼（W. D. Whitney）對繆勒發動長年批判，他抓到了繆勒方法論上的哪一個「自相矛盾」？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('37')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('37')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#38</span>
+              <span class="badge badge-sq badge-soft">與其他理論的異同交鋒</span>
+              <span class="badge badge-sq badge-amber">思辨</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">後來開創結構主義語言學的索旭爾（Saussure），為什麼更推崇惠特尼而貶低繆勒？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('38')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('38')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#39</span>
+              <span class="badge badge-sq badge-soft">與其他理論的異同交鋒</span>
+              <span class="badge badge-sq badge-amber">進階</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">「神話與儀式學派」（如羅伯特森·史密斯）認為「行動／儀式」與「語言／神話」誰先誰後？這如何顛覆繆勒？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('39')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('39')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#40</span>
+              <span class="badge badge-sq badge-soft">與其他理論的異同交鋒</span>
+              <span class="badge badge-sq badge-amber">基礎</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">法國社會學家杜爾凱姆（Durkheim）與繆勒相比，誰關注「個人感官與語言」，誰關注「集體社會」？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('40')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('40')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#41</span>
+              <span class="badge badge-sq badge-soft">學術遺產與當代反思</span>
+              <span class="badge badge-sq badge-amber">進階</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">語文學一度被稱為「科學之王」，為什麼繆勒的語言神話學到了二十世紀初卻迅速衰退、被學界淘汰？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('41')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('41')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#42</span>
+              <span class="badge badge-sq badge-soft">學術遺產與當代反思</span>
+              <span class="badge badge-sq badge-amber">思辨</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">既然繆勒的具體語源學結論多半被淘汰了，為什麼說「比較宗教學」這門學科反而是從他的失敗中誕生的？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('42')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('42')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#43</span>
+              <span class="badge badge-sq badge-soft">學術遺產與當代反思</span>
+              <span class="badge badge-sq badge-amber">進階</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">繆勒主編了五十卷的《東方聖典叢書》，這項劃時代的工程帶來了什麼意想不到的文化「副作用」？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('43')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('43')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#44</span>
+              <span class="badge badge-sq badge-soft">學術遺產與當代反思</span>
+              <span class="badge badge-sq badge-amber">基礎</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">繆勒被視為印度學權威，甚至印度各地的歌德學院都以他命名，但他自己對當代印度的真實態度是什麼？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('44')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('44')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#45</span>
+              <span class="badge badge-sq badge-soft">學術遺產與當代反思</span>
+              <span class="badge badge-sq badge-amber">進階</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">繆勒在 1854 年推廣「雅利安（Aryan）」概念時，曾寫下什麼爭議性的推測，導致語言學名詞被誤用為「種族」分類？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('45')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('45')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#46</span>
+              <span class="badge badge-sq badge-soft">學術遺產與當代反思</span>
+              <span class="badge badge-sq badge-amber">思辨</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">繆勒後來是否意識到「雅利安種族」的危險？他在 1872 年的演講中如何緊急澄清？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('46')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('46')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#47</span>
+              <span class="badge badge-sq badge-soft">學術遺產與當代反思</span>
+              <span class="badge badge-sq badge-amber">進階</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">繆勒主張英國殖民者與印度人是「雅利安兄弟」，並建議傳教士在印度尋找共同核心以促成宗教融合。這在當時惹惱了哪兩群人？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('47')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('47')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#48</span>
+              <span class="badge badge-sq badge-soft">學術遺產與當代反思</span>
+              <span class="badge badge-sq badge-amber">思辨</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">繆勒依「語系」將人類宗教態度分為印度日耳曼語族、閃語族與圖蘭語族。站在當代宗教學立場，這種分類有什麼風險？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('48')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('48')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#49</span>
+              <span class="badge badge-sq badge-soft">學術遺產與當代反思</span>
+              <span class="badge badge-sq badge-amber">思辨</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">繆勒深信「宗教科學」可以像自然科學一樣完全客觀中立，但當代宗教學對這種「絕對客觀性」提出了什麼批判？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('49')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('49')">刪除</button>
+          </div>
+        </div>
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#50</span>
+              <span class="badge badge-sq badge-soft">學術遺產與當代反思</span>
+              <span class="badge badge-sq badge-amber">基礎</span>
+              
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">如果今天有初學者問：「繆勒的理論既然多半過時了，為什麼我們還要花這麼多時間學他？」你會怎麼總結他的價值？</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('50')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('50')">刪除</button>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 分頁 2：匯入匯出與離線打包 -->
+      <div id="tab-io" class="modal-body scroll stack-sm">
+        <div class="box stack-xs">
+          <div class="between">
+            <strong style="font-size:12px;" class="muted">單檔離線打包（免網路、免伺服器、雙擊即可用）</strong>
+          </div>
+          <button type="button" class="btn btn-accent btn-full" onclick="downloadOfflineApp()">
+            <span>⬇️ 一鍵下載可攜式離線完整版（含目前題庫與課程設定）</span><span style="opacity:0.85;">.html</span>
+          </button>
+        </div>
+
+        <div class="box stack-xs">
+          <div class="between">
+            <strong style="font-size:12px;" class="muted">匯出題庫</strong>
+            <span id="io-summary" class="muted" style="font-size:12px;">共 50 題（自訂 0 題）</span>
+          </div>
+          <div class="grid-2">
+            <button type="button" class="btn btn-brand btn-full" onclick="exportDeck('all','json')"><span>📤 匯出完整題庫</span><span>.json</span></button>
+            <button type="button" class="btn btn-emerald btn-full" onclick="exportDeck('all','csv')"><span>📄 匯出完整題庫</span><span>.csv</span></button>
+            <button type="button" class="btn btn-surface btn-full" onclick="exportDeck('custom','json')"><span>📦 僅匯出自訂題</span><span>.json</span></button>
+            <button type="button" class="btn btn-surface btn-full" onclick="exportDeck('custom','csv')"><span>📋 僅匯出自訂題</span><span>.csv</span></button>
+          </div>
+        </div>
+
+        <div class="box stack-xs">
+          <strong style="font-size:12px;" class="muted">匯入題庫（支援 JSON 與 Excel CSV）</strong>
+          <label class="row" style="font-size:13px; cursor:pointer;">
+            <input id="import-replace-mode" type="checkbox">
+            <span>整套替換目前題庫（未勾選則合併加入）</span>
+          </label>
+          <button type="button" class="btn btn-amber btn-full" style="justify-content:center;" onclick="$('import-deck-input').click()">📥 選擇 JSON 或 CSV 題庫檔匯入</button>
+        </div>
+
+        <div class="box stack-xs">
+          <strong style="font-size:12px;" class="muted">學習進度備份（跨裝置同步）</strong>
+          <div class="grid-2">
+            <button type="button" class="btn btn-surface" onclick="exportProgress()">📤 匯出學習紀錄</button>
+            <button type="button" class="btn btn-surface" onclick="$('import-progress-input').click()">📥 匯入學習紀錄</button>
+          </div>
+        </div>
+
+        <div class="danger-box stack-xs">
+          <strong style="font-size:12px; color:var(--rose-ink);">重設選項</strong>
+          <div class="grid-2">
+            <button type="button" class="btn btn-rose" onclick="clearCustomCards()">🧹 清除所有自訂題</button>
+            <button type="button" class="btn btn-rose" onclick="restoreDefaultDeck()">♻️ 還原馬克斯·繆勒預設 50 題</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 分頁 3：課程與分類 -->
+      <div id="tab-course" class="hidden modal-body scroll stack-sm">
+        <form class="box stack-xs" onsubmit="saveCourseMeta(event)">
+          <strong style="font-size:12px;" class="muted">課程與頁首設定</strong>
+          <div class="grid-2">
+            <div><label class="lbl">課程標題</label><input id="meta-title" required="" class="field"></div>
+            <div><label class="lbl">副標題</label><input id="meta-subtitle" class="field"></div>
+          </div>
+          <div><label class="lbl">首頁引導提問</label><input id="meta-hero-title" class="field"></div>
+          <div><label class="lbl">首頁說明文案</label><textarea id="meta-hero-desc" rows="2" class="field"></textarea></div>
+          <div style="text-align:right;"><button type="submit" class="btn btn-accent btn-sm">儲存課程設定</button></div>
+        </form>
+
+        <div class="box stack-xs">
+          <strong style="font-size:12px;" class="muted">主題分類管理</strong>
+          <div id="manage-cat-list" class="stack-xs"></div>
+          <form class="row" style="padding-top:10px; border-top:1px solid var(--border);" onsubmit="addCategory(event)">
+            <input id="new-cat-icon" value="📌" maxlength="4" class="field" style="width:52px; text-align:center;" title="圖示">
+            <input id="new-cat-name" required="" placeholder="新增主題名稱" class="field" style="flex:1 1 130px;">
+            <input id="new-cat-desc" placeholder="簡短說明" class="field" style="flex:1 1 150px;">
+            <button type="submit" class="btn btn-brand btn-sm" style="width:100%;">➕ 新增主題分類</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 隱藏檔案輸入 -->
+  <input type="file" id="import-deck-input" accept=".json,.csv,application/json,text/csv" class="hidden" onchange="handleImportDeck(event)">
+  <input type="file" id="import-progress-input" accept=".json,application/json" class="hidden" onchange="handleImportProgress(event)">
+  <div id="toast" class=""></div>
+
+  <!-- 離線打包時可自動嵌入目前題庫快照 -->
+  <script id="embedded-snapshot" type="application/json">{"meta":{"title":"馬克斯·繆勒：蘇格拉底反問挑戰","subtitle":"透過 50 道反問，測出你對宗教學先驅的真實理解","heroTag":"互動式學院字卡","heroTitle":"神話是古人編的故事，還是語言鬧的烏龍？","heroDesc":"選擇主題循序闖關或隨機抽考；點擊「題庫管理」可線上編修題目、自訂課程主題，並支援 JSON／CSV 完整題庫與學習紀錄匯入匯出。"},"categories":[{"name":"生平軌跡與時代舞台","icon":"🏛️","desc":"從德國德紹到牛津大學的時代與人脈"},{"name":"求學歷程與思想養成","icon":"📚","desc":"萊比錫、柏林、巴黎與康德哲學影響"},{"name":"宗教學核心理論與成就","icon":"✨","desc":"宗教科學、語言的疾病與單一主神教"},{"name":"與其他理論的異同交鋒","icon":"⚔️","desc":"對戰泰勒、達爾文、惠特尼與杜爾凱姆"},{"name":"學術遺產與當代反思","icon":"🔍","desc":"東方聖典、雅利安爭議與客觀性批判"}],"cards":[{"id":"1","category":"生平軌跡與時代舞台","difficulty":"基礎","front_question":"繆勒（1823–1900）出生於德意志邦聯的德紹，為什麼他父親的職業與母親的家族背景，對他日後在歐洲學界與政商界的人脈大有幫助？","hint":"想想浪漫派詩人與公國首相家族帶來的文化圈與政治圈資源。","back_answer":"父親威爾海姆·繆勒是知名浪漫派詩人（作品曾由舒伯特譜曲）並任宮廷圖書館員；母親來自曾任公國首相與教育改革家的巴澤多家族，使他自幼熟悉貴族與文化菁英。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"2","category":"生平軌跡與時代舞台","difficulty":"進階","front_question":"1846 年繆勒決定從巴黎搬到倫敦，難道是因為英國的梵文研究比德國或法國更領先嗎？他非去倫敦不可的現實理由是什麼？","hint":"把大英帝國在印度的殖民與手稿收藏地連起來想。","back_answer":"並非英國研究更領先，而是因為大英帝國在印度的殖民存在，使研究《梨俱吠陀》所需的關鍵梵文手稿收藏在倫敦的「英國東印度公司圖書館」中。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"3","category":"生平軌跡與時代舞台","difficulty":"基礎","front_question":"在倫敦期間，普魯士駐英大使本森（Baron von Bunsen）如何成為繆勒人生的關鍵推手？","hint":"一位剛到倫敦的年輕外國學者，最缺「經費」與「社交門票」。","back_answer":"本森運用他在英國權貴圈的聲望，說服東印度公司資助《梨俱吠陀》的出版，解決了繆勒的財務危機，並引薦他進入牛津與英國主流社交圈。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"4","category":"生平軌跡與時代舞台","difficulty":"進階","front_question":"繆勒在牛津大學任教多年，為什麼早期在泰勒學院只是講師而非傳統學院院士（Fellow）？這反映當時牛津的什麼制度門檻？","hint":"當時的牛津大學還保有強烈的宗教身分限制。","back_answer":"因為當時牛津各學院的院士職位要求必須信奉英國國教（聖公會），且僅限受按立的神職人員擔任。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"5","category":"生平軌跡與時代舞台","difficulty":"進階","front_question":"1860 年牛津大學「博登梵文教席」出缺，身為頂尖梵文學者的繆勒為何會落選？","hint":"神學立場與政治派系往往比純學術實力更能決定教席歸屬。","back_answer":"因為他與英國國教自由派（廣教派）交好且具德國神學自由主義背景，遭到保守高教派反對，最後教席頒給了立場較安全的莫尼爾－威廉斯。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"6","category":"生平軌跡與時代舞台","difficulty":"基礎","front_question":"既然沒拿到梵文教席，牛津大學後來用什麼方式肯定繆勒的學術地位？這個職位有什麼特別之處？","hint":"一個專門為他新設的學科講座。","back_answer":"1867 年任命他為泰勒學院的「比較語文學講座教授」，肯定他建立新學科的成就，但該職位仍處於傳統學院體制之外。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"7","category":"生平軌跡與時代舞台","difficulty":"進階","front_question":"1875 年繆勒為何突然宣布考慮辭去牛津教職，甚至引發英國各大報紙的輿論風波？","hint":"跟 1860 年那位競爭對手莫尼爾－威廉斯有關。","back_answer":"導火線很可能是競爭對手莫尼爾－威廉斯獲頒榮譽博士學位，令長年感到受牛津體制排擠的他心生挫敗。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"8","category":"生平軌跡與時代舞台","difficulty":"思辨","front_question":"繆勒為何會受邀擔任「英國歌德學會」的首任會長？難道當時沒有比他更專精歌德文學的學者嗎？","hint":"學會看重的不只是文學考據，還有「文化外交」功能。","back_answer":"當時確實有更專精歌德的學者，但繆勒擁有無可匹敵的英國皇室、政界與德英外交人脈，最適合在英德政治緊張時期擔任文化軟實力的橋樑。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"9","category":"生平軌跡與時代舞台","difficulty":"基礎","front_question":"在維多利亞時代的英國，為什麼繆勒的影響力能遠遠超出大學象牙塔，成為公眾人物？","hint":"想想他的演講、報刊寫作與皇室互動。","back_answer":"他善於透過公開演講、報刊文章與書信參與公共辯論（如德國政治、達爾文演化論與印度統治），並受邀成為維多利亞女王餐桌上的常客。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"10","category":"生平軌跡與時代舞台","difficulty":"基礎","front_question":"英國小說家喬治·艾略特的名著《米德爾馬契》（Middlemarch）和我們討論宗教學的繆勒有什麼關係？","hint":"當代知識界的思想會滲透進文學創作。","back_answer":"喬治·艾略特是繆勒著作的忠實讀者，甚至將他的部分學術思想融入了《米德爾馬契》與《丹尼爾·德隆達》等小說創作中。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"11","category":"求學歷程與思想養成","difficulty":"進階","front_question":"1841 年繆勒進入萊比錫大學主修希臘文與拉丁文古典語文學，為什麼他後來卻形容這段訓練像「反芻」？","hint":"重複咀嚼舊材料，缺乏新視野。","back_answer":"因為傳統古典語文學過度墨守成規，大學的學術自由讓他渴望突破希臘、拉丁的框架，轉向哲學與更古老的東方語言。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"12","category":"求學歷程與思想養成","difficulty":"思辨","front_question":"在萊比錫大學期間，繆勒面對當時風靡學界的黑格爾哲學，是如何找到「解毒劑」的？這如何引導他走向語言科學？","hint":"赫爾巴特（Herbart）哲學強調對「概念」的檢視。","back_answer":"他透過德羅比施接觸到赫爾巴特哲學作為黑格爾思辨的解毒劑；赫爾巴特重視對概念的徹底檢視，啟發繆勒主張必須從「歷史與語源」追溯概念原意。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"13","category":"求學歷程與思想養成","difficulty":"基礎","front_question":"繆勒曾舉過哪個拉丁詞彙的演變，來說明「哲學概念必須從語源學來追查」？","hint":"意思原本是「明亮、閃耀」，後來變成至高存在。","back_answer":"拉丁文的 Deus（神）。它現在的意思是神，但語源上原本指「明亮、閃耀」；語言歷史學家的任務就是證明它如何從「明亮」演變為「神」。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"14","category":"求學歷程與思想養成","difficulty":"進階","front_question":"為什麼十九世紀的德國學界（包括繆勒）會對「梵文」如此狂熱，甚至認為這能幫人更理解《聖經》？","hint":"越古老的文獻，越接近思想與信仰的源頭。","back_answer":"他們認為古梵文保存了比希臘羅馬更古老的思想與信仰體系；對於主張以歷史方法（而非字面主義）詮釋《聖經》的學者而言，梵文有助於照見經典的原始意涵。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"15","category":"求學歷程與思想養成","difficulty":"進階","front_question":"離開萊比錫後，繆勒為何特地前往柏林停留六個月？他在那裡接觸了哪些關鍵學術人物與資源？","hint":"包括印歐語比較語法大師博普、哲學家謝林，以及梵文手稿。","back_answer":"為了跟隨頂尖梵文學者法蘭茲·博普學習、向哲學家謝林請益、查閱錢伯斯梵文手稿，並向呂克特學習波斯文與阿拉伯文，同時結識了洪堡。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"16","category":"求學歷程與思想養成","difficulty":"基礎","front_question":"在巴黎師事法蘭西學院的歐仁·布爾努夫（Eugène Burnouf）時，這位老師給了他什麼關鍵的研究轉折？","hint":"哪一部印度最古老的聖典成為他一生的代表作？","back_answer":"布爾努夫當時正專注於《梨俱吠陀》的翻譯與研究，這讓繆勒意識到《梨俱吠陀》在哲學與語文學上的巨大潛力。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"17","category":"求學歷程與思想養成","difficulty":"思辨","front_question":"繆勒稱康德的《純粹理性批判》是他「一生的伴侶」，並將其譯成英文。這位語文學家為什麼這麼執著於推廣康德？","hint":"他想用德國唯心論對抗英國的哪兩股思潮？","back_answer":"他將康德的批判哲學視為對抗英國經驗主義與唯物論（如休謨傳統與達爾文主義）的關鍵武器，用來捍衛人類心靈的先驗理性與語言能力。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"18","category":"求學歷程與思想養成","difficulty":"基礎","front_question":"《宗教學概論》形容繆勒「深受浪漫主義精神的影響」，這點如何體現在他的寫作風格與對研究者的要求上？","hint":"科學與文學的結合，以及研究者的「同理心」。","back_answer":"他試圖將「科學」與「文學創作」融合在一起，著作語言帶有詩意與情感，並要求宗教學者必須具備「感同身受」與「想像力」。","source":"《宗教學概論》","isCustom":false},{"id":"19","category":"求學歷程與思想養成","difficulty":"基礎","front_question":"十九世紀被稱為「印度日耳曼語言學的黃金時代」，這個知識背景如何直接決定了繆勒研究宗教的方法？","hint":"語言學家都在做「跨語言比較」與「追溯親屬關係」。","back_answer":"當時學者透過比較法與語源追溯發現了印歐語系各語言間的親屬關係，繆勒便順勢主張「宗教學也必須像語言學一樣是比較性的」。","source":"《宗教學概論》","isCustom":false},{"id":"20","category":"求學歷程與思想養成","difficulty":"思辨","front_question":"在《宗教學入門》和《宗教學概論》這類導論教材中，對繆勒早年求學細節幾乎隻字未提，這對我們查考學術資料有什麼提醒？","hint":"教材的功能與專論／傳記的功能不同。","back_answer":"導論書籍重在勾勒學科架構與代表性理論，若要查核學者早年求學與人脈軌跡，必須回到專門的傳記或學術史專論才能補齊脈絡。","source":"筆記本綜合觀察","isCustom":false},{"id":"21","category":"宗教學核心理論與成就","difficulty":"基礎","front_question":"繆勒借用歌德的話提出宗教學名言：「只知其一，一無所知」。這句話在 1860 年代的歐洲是在反對誰？","hint":"反對當時西方把單一宗教當作全部標準的態度。","back_answer":"反對當時將「宗教」等同於基督宗教、將其他信仰一概貼上「異教」標籤的歐洲中心與神學演繹立場；必須透過跨文化比較才能認識宗教的共通點與差異。","source":"《宗教學概論》／《闡釋神聖》","isCustom":false},{"id":"22","category":"宗教學核心理論與成就","difficulty":"進階","front_question":"1860 年代繆勒呼籲建立一門獨立的「宗教科學」，他為什麼把這門新學科比擬為「地質學」？","hint":"想想地質學如何處理經驗資料，以及它與教會的關係。","back_answer":"他主張宗教研究應該脫離教會與預設立場的演繹推理，像地質學一樣，以客觀無偏見的態度收集跨文化資料，再透過「歸納與比較」得出結論。","source":"《闡釋神聖》","isCustom":false},{"id":"23","category":"宗教學核心理論與成就","difficulty":"進階","front_question":"如果有人說繆勒的理論就是「古人直接崇拜太陽、天空等自然力量本身」，為什麼這是一種歪曲？","hint":"除了「自然力量」，還需要人類的哪一項中介？","back_answer":"因為對繆勒而言，構成宗教的因素是雙重的：「大自然的力量」加上「人面對這些力量時運用語言的特殊途徑」，兩者缺一不可。","source":"《宗教學概論》","isCustom":false},{"id":"24","category":"宗教學核心理論與成就","difficulty":"基礎","front_question":"在繆勒看來，古人面對閃亮的天空、太陽或黑夜時，內心最初會產生什麼樣的「核心感情」？","hint":"三個詞：覺得自己很渺小、需要依靠某種力量、對現狀的不滿足。","back_answer":"一種超越性的、超感覺的感情，他稱之為「無力感、依賴感、不滿意」等，這正是宗教的核心。","source":"《宗教學概論》","isCustom":false},{"id":"25","category":"宗教學核心理論與成就","difficulty":"進階","front_question":"既然動物也有感官，為什麼動物沒有發展出宗教？在繆勒眼中，古人是用「哪一種語言」將自然現象變成超自然物的？","hint":"不是冷靜的教條語言，而是充滿情感與想像的命名。","back_answer":"人類透過「直接、衝動、富有詩意的語言」為自然現象命名；當名字承載了強烈的超越性情感色彩後，「名字就變成了超自然物」。","source":"《宗教學概論》","isCustom":false},{"id":"26","category":"宗教學核心理論與成就","difficulty":"進階","front_question":"什麼是「語言的疾病」（Disease of Language）？為什麼繆勒說神話其實是一種「退化」？","hint":"後人忘記了古人原本只是在「打比方」。","back_answer":"古人原本只是用詩意隱喻與帶文法性別的名詞來形容自然現象，但後人遺忘了隱喻原意，把它們當成字面上的獨立人格與神祇，使原本清晰的自然指稱墮落成龐雜的神話故事。","source":"《宗教學入門》／《比較神話學》","isCustom":false},{"id":"27","category":"宗教學核心理論與成就","difficulty":"基礎","front_question":"請說明梵文的 Dyaus（天／日光）與拉丁文 deus、英語 deity 之間有什麼語源關係？","hint":"它們共同的印歐字根意思是「發光」。","back_answer":"它們都源自印歐語系表示「發光、閃耀」的字根 div 或 dyu，並衍生出梵文的 deva、拉丁文的 deus 與英語的 deity。","source":"Davis & Nicholls／語言神話理論","isCustom":false},{"id":"28","category":"宗教學核心理論與成就","difficulty":"思辨","front_question":"為什麼古希臘文與梵文的「文法性別」在繆勒眼裡，是催生神話與神祇人格化的推手？","hint":"當「太陽」或「黎明」有陰陽性之分，說話時會發生什麼事？","back_answer":"因為用來指稱天體、季節的抽象名詞都帶有文法性別，使古人在談論清晨、黃昏、春天或冬天時，幾乎無法不賦予它們個別、主動、具性別與人格的特徵。","source":"語言神話理論","isCustom":false},{"id":"29","category":"宗教學核心理論與成就","difficulty":"進階","front_question":"繆勒杜撰了「單一主神教」（Henotheismus／輪換主神教）來解釋印度吠陀宗教。它和「一神論」有什麼根本差別？","hint":"關鍵在於神祇是否具有「恆定性」，還是隨當下情境替換？","back_answer":"單一主神教依賴當下情境：當人對某個自然現象產生壓倒性敬畏時，會在當下將其尊為唯一至高神，但該現象消失後其獨特性也隨之消失。它早於多神教，與一神論無關。","source":"《宗教學概論》","isCustom":false},{"id":"30","category":"宗教學核心理論與成就","difficulty":"思辨","front_question":"當代宗教學者使用「單一主神教」這個詞時，意思和繆勒當初的定義一樣嗎？","hint":"今日學界常指「知道有很多神，但只拜一尊」。","back_answer":"不一樣。今日學界多用它來指「承認眾神存在，但個人實際崇拜的神只有一尊」的態度，與繆勒原指「隨情境輪換、尚未定型」的概念只有表面關聯。","source":"《宗教學概論》","isCustom":false},{"id":"31","category":"與其他理論的異同交鋒","difficulty":"進階","front_question":"教會史學家哈納克曾說：「知道這一宗教（基督宗教），也就知道所有的宗教。」這句話為什麼是針對繆勒而發的？","hint":"對照繆勒的「只知其一，一無所知」。","back_answer":"哈納克主張基督宗教具有最高典範性，刻意藉此與繆勒的「只知其一，一無所知」劃清界線，捍衛單一宗教的本質論立場。","source":"《宗教學概論》／《闡釋神聖》","isCustom":false},{"id":"32","category":"與其他理論的異同交鋒","difficulty":"進階","front_question":"同樣都把「依賴感」視為宗教的情感核心，繆勒和施萊爾馬赫（Schleiermacher）的切入點有什麼不同？","hint":"一個是神學哲學傳統，一個是比較語言與自然經驗。","back_answer":"施萊爾馬赫將「絕對依賴感」建立在神學與形上學傳統上；繆勒則將無力感與依賴感放進人類面對自然現象、並透過比較語言學命名的歷史脈絡中。","source":"《宗教學入門》／《宗教學概論》","isCustom":false},{"id":"33","category":"與其他理論的異同交鋒","difficulty":"基礎","front_question":"傳統的「大自然象徵說」和繆勒的「自然神話學」都在談神話與自然，兩者最大的差別在哪裡？","hint":"神話到底直接指涉「自然」，還是指涉「語言」？","back_answer":"傳統學說認為神話直接指涉「大自然」這個實在；繆勒則認為神話指涉的情境是「語言」，主張神話源自人類對語言的錯誤應用。","source":"《宗教學入門》","isCustom":false},{"id":"34","category":"與其他理論的異同交鋒","difficulty":"進階","front_question":"英國人類學家泰勒提出「萬物有靈論」，繆勒與泰勒在「人類宗教是進步還是退化」這件事上，立場如何完全相反？","hint":"泰勒相信由低到高演化；繆勒認為遠古已觸及純淨概念。","back_answer":"泰勒（與弗雷澤）主張人類是由低階的泛靈論／巫術逐步「進步」到一神教與科學；繆勒則認為遠古雅利安人已具備對無限的直覺，後來的神話反而是語言「退化」的產物。","source":"《宗教學概論》／Davis & Nicholls","isCustom":false},{"id":"35","category":"與其他理論的異同交鋒","difficulty":"思辨","front_question":"泰勒曾稱讚繆勒的語言學，但他在「語言的起源」上卻批判繆勒「落後於科學方法」。泰勒不滿繆勒的哪一點？","hint":"康德式的「先驗理性能力」 vs. 模仿聲音與感嘆詞。","back_answer":"泰勒反對繆勒受康德影響、主張原始語根來自人類先驗理性能力的說法，認為模仿動物叫聲與感嘆詞的理論更有科學價值。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"36","category":"與其他理論的異同交鋒","difficulty":"進階","front_question":"繆勒在 1873 年挑戰達爾文的《人類的由來》，他用哪一條界線試圖證明「人類不可能由動物演化而來」？","hint":"區分「情感語言」與「理性語言」。","back_answer":"他區分「情感語言」（模仿與感嘆，動物與人皆有）與「理性語言」（與先驗抽象概念相連），主張理性語言與抽象概念是「人與野獸之間無法跨越的邊界」。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"37","category":"與其他理論的異同交鋒","difficulty":"思辨","front_question":"美國語言學家惠特尼（W. D. Whitney）對繆勒發動長年批判，他抓到了繆勒方法論上的哪一個「自相矛盾」？","hint":"一邊說自己是「自然科學」，另一邊又靠「非物質的先驗心靈」。","back_answer":"繆勒一方面宣稱「語言科學」是像地質學一樣受自然法則支配的「自然科學」，另一方面在對抗達爾文時又搬出康德的先驗唯心論，兩者彼此衝突。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"38","category":"與其他理論的異同交鋒","difficulty":"思辨","front_question":"後來開創結構主義語言學的索旭爾（Saussure），為什麼更推崇惠特尼而貶低繆勒？","hint":"語言是「自然有機體」還是「社會制度」？","back_answer":"惠特尼主張語言是說話社群共同塑造的「人類社會制度」，預示了索旭爾的現代語言學；索旭爾則將繆勒歸類為過時的比較語文學派，並批評他缺乏嚴謹治學良心。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"39","category":"與其他理論的異同交鋒","difficulty":"進階","front_question":"「神話與儀式學派」（如羅伯特森·史密斯）認為「行動／儀式」與「語言／神話」誰先誰後？這如何顛覆繆勒？","hint":"他們把神話比喻為附屬於歌劇演出的「劇本」。","back_answer":"該學派認為宗教的核心是義務性的「儀式與行動」，神話只是附屬於儀式的次要口頭詮釋，這與繆勒把「語言」視為首要表達方式完全不同。","source":"《宗教學概論》","isCustom":false},{"id":"40","category":"與其他理論的異同交鋒","difficulty":"基礎","front_question":"法國社會學家杜爾凱姆（Durkheim）與繆勒相比，誰關注「個人感官與語言」，誰關注「集體社會」？","hint":"杜爾凱姆認為宗教是「社會事實」。","back_answer":"繆勒關注個人面對自然現象時的超越情感與詩意命名；杜爾凱姆則主張宗教是「社會事實」，透過區分神聖與世俗及圖騰儀式整合群體，「社會才是宗教的真正對象」。","source":"《宗教學概論》／《闡釋神聖》","isCustom":false},{"id":"41","category":"學術遺產與當代反思","difficulty":"進階","front_question":"語文學一度被稱為「科學之王」，為什麼繆勒的語言神話學到了二十世紀初卻迅速衰退、被學界淘汰？","hint":"「科學」的定義改變了，加上田野民族學的興起。","back_answer":"一方面「科學」定義轉向強調實驗與實證的自然科學，繆勒的唯心論失勢；另一方面現代語文學與田野民族學證實神話伴隨儀式與群體傳承，不能化約為語言誤用。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"42","category":"學術遺產與當代反思","difficulty":"思辨","front_question":"既然繆勒的具體語源學結論多半被淘汰了，為什麼說「比較宗教學」這門學科反而是從他的失敗中誕生的？","hint":"他的「語言科學」雖然離開了語言學界，卻在大學裡開闢了哪塊新領地？","back_answer":"正如學者特納所言，繆勒充滿人文關懷的「語言科學」雖然沒有留在語言學界，卻成功走出語言學，為歐美大學建立了一門獨立、非神學的「比較宗教學」新學科。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"43","category":"學術遺產與當代反思","difficulty":"進階","front_question":"繆勒主編了五十卷的《東方聖典叢書》，這項劃時代的工程帶來了什麼意想不到的文化「副作用」？","hint":"想想西方人如何因此看待「東方」與「文本經典」。","back_answer":"雖然奠定了比較宗教學的文本基礎，但也讓西方人產生「將『東方』直接與『宗教』畫上等號」的刻板印象，並以基督宗教「聖經」的文本模式框限亞洲宗教。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"44","category":"學術遺產與當代反思","difficulty":"基礎","front_question":"繆勒被視為印度學權威，甚至印度各地的歌德學院都以他命名，但他自己對當代印度的真實態度是什麼？","hint":"他一輩子有沒有去過印度？他愛的是書本裡的古印度還是當代印度？","back_answer":"他終生從未去過印度，他熱愛的是書本裡古雅利安人的《梨俱吠陀》與吠檀多哲學，卻把當代印度教形容為從純淨一神信仰腐化而成的「腐爛的樹」。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"45","category":"學術遺產與當代反思","difficulty":"進階","front_question":"繆勒在 1854 年推廣「雅利安（Aryan）」概念時，曾寫下什麼爭議性的推測，導致語言學名詞被誤用為「種族」分類？","hint":"他把語言與哪一種身體特徵（臉部）掛鉤？","back_answer":"他曾試探性地將《梨俱吠陀》經文解讀為北印度「雅利安人」擁有較長的鼻子（相對於南方「扁鼻」族群），將語言分類與身體特徵掛鉤。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"46","category":"學術遺產與當代反思","difficulty":"思辨","front_question":"繆勒後來是否意識到「雅利安種族」的危險？他在 1872 年的演講中如何緊急澄清？","hint":"把「雅利安語」和「雅利安頭骨／血統」切割開來。","back_answer":"他明確警告：「世上有雅利安語和閃語，但談論雅利安種族、雅利安血統或雅利安頭骨，企圖純粹依語言進行人種分類，是違背所有邏輯規則的。」","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"47","category":"學術遺產與當代反思","difficulty":"進階","front_question":"繆勒主張英國殖民者與印度人是「雅利安兄弟」，並建議傳教士在印度尋找共同核心以促成宗教融合。這在當時惹惱了哪兩群人？","hint":"一邊重視人種區隔，一邊重視宗教排他性。","back_answer":"既惹惱了強調英國人種優越性與區隔的英國民族學家，也觸怒了堅持傳統排他性傳教立場的英國基督教保守派。","source":"Davis & Nicholls《穆勒的職業生涯與學術軌跡》","isCustom":false},{"id":"48","category":"學術遺產與當代反思","difficulty":"思辨","front_question":"繆勒依「語系」將人類宗教態度分為印度日耳曼語族、閃語族與圖蘭語族。站在當代宗教學立場，這種分類有什麼風險？","hint":"過度簡化文化多樣性，或隱含歐洲中心視角。","back_answer":"十九世紀的分類法往往帶有「一錘定音」的刻板印象，或隱含歐洲中心與一神論優越視角，容易忽略同一語族內部的文化多樣性與歷史情境差異。","source":"《宗教學概論》／《闡釋神聖》","isCustom":false},{"id":"49","category":"學術遺產與當代反思","difficulty":"思辨","front_question":"繆勒深信「宗教科學」可以像自然科學一樣完全客觀中立，但當代宗教學對這種「絕對客觀性」提出了什麼批判？","hint":"任何觀察都帶著研究者的框架與問題意識。","back_answer":"任何描述與比較都必須依賴特定的「闡釋框架」與研究者的問題意識，研究者只能揭露自己的前提並保持方法上的距離，並不存在完全無立場的「純粹客觀性」。","source":"《闡釋神聖》／《宗教學入門》","isCustom":false},{"id":"50","category":"學術遺產與當代反思","difficulty":"基礎","front_question":"如果今天有初學者問：「繆勒的理論既然多半過時了，為什麼我們還要花這麼多時間學他？」你會怎麼總結他的價值？","hint":"從「學科獨立」與「語言建構世界觀」兩個角度回答。","back_answer":"他打破了西方把「宗教＝基督宗教」的封閉視角，推動了大學裡的獨立宗教研究；更重要的是，他率先指出「語言與符號」如何建構人類的世界觀，這份洞見至今仍在哲學與符號學中發酵。","source":"綜合四份文獻核心觀點","isCustom":false}]}</script>
+
+  <script>
+    // ==========================================
+    // 1. 預設課程資料與內建 50 題（100% 離線內嵌）
+    // ==========================================
+    const DEFAULT_META = {
+      title: "馬克斯·繆勒：蘇格拉底反問挑戰",
+      subtitle: "透過 50 道反問，測出你對宗教學先驅的真實理解",
+      heroTag: "互動式離線學院字卡",
+      heroTitle: "神話是古人編的故事，還是語言鬧的烏龍？",
+      heroDesc: "100% 零外部相依，可完全離線使用。選擇主題循序闖關或隨機抽考；點擊「題庫管理」可線上編修題目、匯入匯出 JSON／CSV，或一鍵下載可攜式離線 HTML 檔。"
+    };
+
+    const DEFAULT_CATEGORIES = [
+      { name: "生平軌跡與時代舞台", icon: "🏛️", desc: "從德國德紹到牛津大學的時代與人脈" },
+      { name: "求學歷程與思想養成", icon: "📚", desc: "萊比錫、柏林、巴黎與康德哲學影響" },
+      { name: "宗教學核心理論與成就", icon: "✨", desc: "宗教科學、語言的疾病與單一主神教" },
+      { name: "與其他理論的異同交鋒", icon: "⚔️", desc: "對戰泰勒、達爾文、惠特尼與杜爾凱姆" },
+      { name: "學術遺產與當代反思", icon: "🔍", desc: "東方聖典、雅利安爭議與客觀性批判" }
+    ];
+
+    const RAW_DEFAULT_CARDS = [
+      [1,0,"基礎","繆勒（1823–1900）出生於德意志邦聯的德紹，為什麼他父親的職業與母親的家族背景，對他日後在歐洲學界與政商界的人脈大有幫助？","想想浪漫派詩人與公國首相家族帶來的文化圈與政治圈資源。","父親威爾海姆·繆勒是知名浪漫派詩人（作品曾由舒伯特譜曲）並任宮廷圖書館員；母親來自曾任公國首相與教育改革家的巴澤多家族，使他自幼熟悉貴族與文化菁英。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [2,0,"進階","1846 年繆勒決定從巴黎搬到倫敦，難道是因為英國的梵文研究比德國或法國更領先嗎？他非去倫敦不可的現實理由是什麼？","把大英帝國在印度的殖民與手稿收藏地連起來想。","並非英國研究更領先，而是因為大英帝國在印度的殖民存在，使研究《梨俱吠陀》所需的關鍵梵文手稿收藏在倫敦的「英國東印度公司圖書館」中。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [3,0,"基礎","在倫敦期間，普魯士駐英大使本森（Baron von Bunsen）如何成為繆勒人生的關鍵推手？","一位剛到倫敦的年輕外國學者，最缺「經費」與「社交門票」。","本森運用他在英國權貴圈的聲望，說服東印度公司資助《梨俱吠陀》的出版，解決了繆勒的財務危機，並引薦他進入牛津與英國主流社交圈。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [4,0,"進階","繆勒在牛津大學任教多年，為什麼早期在泰勒學院只是講師而非傳統學院院士（Fellow）？這反映當時牛津的什麼制度門檻？","當時的牛津大學還保有強烈的宗教身分限制。","因為當時牛津各學院的院士職位要求必須信奉英國國教（聖公會），且僅限受按立的神職人員擔任。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [5,0,"進階","1860 年牛津大學「博登梵文教席」出缺，身為頂尖梵文學者的繆勒為何會落選？","神學立場與政治派系往往比純學術實力更能決定教席歸屬。","因為他與英國國教自由派（廣教派）交好且具德國神學自由主義背景，遭到保守高教派反對，最後教席頒給了立場較安全的莫尼爾－威廉斯。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [6,0,"基礎","既然沒拿到梵文教席，牛津大學後來用什麼方式肯定繆勒的學術地位？這個職位有什麼特別之處？","一個專門為他新設的學科講座。","1867 年任命他為泰勒學院的「比較語文學講座教授」，肯定他建立新學科的成就，但該職位仍處於傳統學院體制之外。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [7,0,"進階","1875 年繆勒為何突然宣布考慮辭去牛津教職，甚至引發英國各大報紙的輿論風波？","跟 1860 年那位競爭對手莫尼爾－威廉斯有關。","導火線很可能是競爭對手莫尼爾－威廉斯獲頒榮譽博士學位，令長年感到受牛津體制排擠的他心生挫敗。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [8,0,"思辨","繆勒為何會受邀擔任「英國歌德學會」的首任會長？難道當時沒有比他更專精歌德文學的學者嗎？","學會看重的不只是文學考據，還有「文化外交」功能。","當時確實有更專精歌德的學者，但繆勒擁有無可匹敵的英國皇室、政界與德英外交人脈，最適合在英德政治緊張時期擔任文化軟實力的橋樑。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [9,0,"基礎","在維多利亞時代的英國，為什麼繆勒的影響力能遠遠超出大學象牙塔，成為公眾人物？","想想他的演講、報刊寫作與皇室互動。","他善於透過公開演講、報刊文章與書信參與公共辯論（如德國政治、達爾文演化論與印度統治），並受邀成為維多利亞女王餐桌上的常客。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [10,0,"基礎","英國小說家喬治·艾略特的名著《米德爾馬契》（Middlemarch）和我們討論宗教學的繆勒有什麼關係？","當代知識界的思想會滲透進文學創作。","喬治·艾略特是繆勒著作的忠實讀者，甚至將他的部分學術思想融入了《米德爾馬契》與《丹尼爾·德隆達》等小說創作中。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [11,1,"進階","1841 年繆勒進入萊比錫大學主修希臘文與拉丁文古典語文學，為什麼他後來卻形容這段訓練像「反芻」？","重複咀嚼舊材料，缺乏新視野。","因為傳統古典語文學過度墨守成規，大學的學術自由讓他渴望突破希臘、拉丁的框架，轉向哲學與更古老的東方語言。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [12,1,"思辨","在萊比錫大學期間，繆勒面對當時風靡學界的黑格爾哲學，是如何找到「解毒劑」的？這如何引導他走向語言科學？","赫爾巴特（Herbart）哲學強調對「概念」的檢視。","他透過德羅比施接觸到赫爾巴特哲學作為黑格爾思辨的解毒劑；赫爾巴特重視對概念的徹底檢視，啟發繆勒主張必須從「歷史與語源」追溯概念原意。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [13,1,"基礎","繆勒曾舉過哪個拉丁詞彙的演變，來說明「哲學概念必須從語源學來追查」？","意思原本是「明亮、閃耀」，後來變成至高存在。","拉丁文的 Deus（神）。它現在的意思是神，但語源上原本指「明亮、閃耀」；語言歷史學家的任務就是證明它如何從「明亮」演變為「神」。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [14,1,"進階","為什麼十九世紀的德國學界（包括繆勒）會對「梵文」如此狂熱，甚至認為這能幫人更理解《聖經》？","越古老的文獻，越接近思想與信仰的源頭。","他們認為古梵文保存了比希臘羅馬更古老的思想與信仰體系；對於主張以歷史方法（而非字面主義）詮釋《聖經》的學者而言，梵文有助於照見經典的原始意涵。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [15,1,"進階","離開萊比錫後，繆勒為何特地前往柏林停留六個月？他在那裡接觸了哪些關鍵學術人物與資源？","包括印歐語比較語法大師博普、哲學家謝林，以及梵文手稿。","為了跟隨頂尖梵文學者法蘭茲·博普學習、向哲學家謝林請益、查閱錢伯斯梵文手稿，並向呂克特學習波斯文與阿拉伯文，同時結識了洪堡。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [16,1,"基礎","在巴黎師事法蘭西學院的歐仁·布爾努夫（Eugène Burnouf）時，這位老師給了他什麼關鍵的研究轉折？","哪一部印度最古老的聖典成為他一生的代表作？","布爾努夫當時正專注於《梨俱吠陀》的翻譯與研究，這讓繆勒意識到《梨俱吠陀》在哲學與語文學上的巨大潛力。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [17,1,"思辨","繆勒稱康德的《純粹理性批判》是他「一生的伴侶」，並將其譯成英文。這位語文學家為什麼這麼執著於推廣康德？","他想用德國唯心論對抗英國的哪兩股思潮？","他將康德的批判哲學視為對抗英國經驗主義與唯物論（如休謨傳統與達爾文主義）的關鍵武器，用來捍衛人類心靈的先驗理性與語言能力。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [18,1,"基礎","《宗教學概論》形容繆勒「深受浪漫主義精神的影響」，這點如何體現在他的寫作風格與對研究者的要求上？","科學與文學的結合，以及研究者的「同理心」。","他試圖將「科學」與「文學創作」融合在一起，著作語言帶有詩意與情感，並要求宗教學者必須具備「感同身受」與「想像力」。","《宗教學概論》"],
+      [19,1,"基礎","十九世紀被稱為「印度日耳曼語言學的黃金時代」，這個知識背景如何直接決定了繆勒研究宗教的方法？","語言學家都在做「跨語言比較」與「追溯親屬關係」。","當時學者透過比較法與語源追溯發現了印歐語系各語言間的親屬關係，繆勒便順勢主張「宗教學也必須像語言學一樣是比較性的」。","《宗教學概論》"],
+      [20,1,"思辨","在《宗教學入門》和《宗教學概論》這類導論教材中，對繆勒早年求學細節幾乎隻字未提，這對我們查考學術資料有什麼提醒？","教材的功能與專論／傳記的功能不同。","導論書籍重在勾勒學科架構與代表性理論，若要查核學者早年求學與人脈軌跡，必須回到專門的傳記或學術史專論才能補齊脈絡。","筆記本綜合觀察"],
+      [21,2,"基礎","繆勒借用歌德的話提出宗教學名言：「只知其一，一無所知」。這句話在 1860 年代的歐洲是在反對誰？","反對當時西方把單一宗教當作全部標準的態度。","反對當時將「宗教」等同於基督宗教、將其他信仰一概貼上「異教」標籤的歐洲中心與神學演繹立場；必須透過跨文化比較才能認識宗教的共通點與差異。","《宗教學概論》／《闡釋神聖》"],
+      [22,2,"進階","1860 年代繆勒呼籲建立一門獨立的「宗教科學」，他為什麼把這門新學科比擬為「地質學」？","想想地質學如何處理經驗資料，以及它與教會的關係。","他主張宗教研究應該脫離教會與預設立場的演繹推理，像地質學一樣，以客觀無偏見的態度收集跨文化資料，再透過「歸納與比較」得出結論。","《闡釋神聖》"],
+      [23,2,"進階","如果有人說繆勒的理論就是「古人直接崇拜太陽、天空等自然力量本身」，為什麼這是一種歪曲？","除了「自然力量」，還需要人類的哪一項中介？","因為對繆勒而言，構成宗教的因素是雙重的：「大自然的力量」加上「人面對這些力量時運用語言的特殊途徑」，兩者缺一不可。","《宗教學概論》"],
+      [24,2,"基礎","在繆勒看來，古人面對閃亮的天空、太陽或黑夜時，內心最初會產生什麼樣的「核心感情」？","三個詞：覺得自己很渺小、需要依靠某種力量、對現狀的不滿足。","一種超越性的、超感覺的感情，他稱之為「無力感、依賴感、不滿意」等，這正是宗教的核心。","《宗教學概論》"],
+      [25,2,"進階","既然動物也有感官，為什麼動物沒有發展出宗教？在繆勒眼中，古人是用「哪一種語言」將自然現象變成超自然物的？","不是冷靜的教條語言，而是充滿情感與想像的命名。","人類透過「直接、衝動、富有詩意的語言」為自然現象命名；當名字承載了強烈的超越性情感色彩後，「名字就變成了超自然物」。","《宗教學概論》"],
+      [26,2,"進階","什麼是「語言的疾病」（Disease of Language）？為什麼繆勒說神話其實是一種「退化」？","後人忘記了古人原本只是在「打比方」。","古人原本只是用詩意隱喻與帶文法性別的名詞來形容自然現象，但後人遺忘了隱喻原意，把它們當成字面上的獨立人格與神祇，使原本清晰的自然指稱墮落成龐雜的神話故事。","《宗教學入門》／《比較神話學》"],
+      [27,2,"基礎","請說明梵文的 Dyaus（天／日光）與拉丁文 deus、英語 deity 之間有什麼語源關係？","它們共同的印歐字根意思是「發光」。","它們都源自印歐語系表示「發光、閃耀」的字根 div 或 dyu，並衍生出梵文的 deva、拉丁文的 deus 與英語的 deity。","Davis & Nicholls／語言神話理論"],
+      [28,2,"思辨","為什麼古希臘文與梵文的「文法性別」在繆勒眼裡，是催生神話與神祇人格化的推手？","當「太陽」或「黎明」有陰陽性之分，說話時會發生什麼事？","因為用來指稱天體、季節的抽象名詞都帶有文法性別，使古人在談論清晨、黃昏、春天或冬天時，幾乎無法不賦予它們個別、主動、具性別與人格的特徵。","語言神話理論"],
+      [29,2,"進階","繆勒杜撰了「單一主神教」（Henotheismus／輪換主神教）來解釋印度吠陀宗教。它和「一神論」有什麼根本差別？","關鍵在於神祇是否具有「恆定性」，還是隨當下情境替換？","單一主神教依賴當下情境：當人對某個自然現象產生壓倒性敬畏時，會在當下將其尊為唯一至高神，但該現象消失後其獨特性也隨之消失。它早於多神教，與一神論無關。","《宗教學概論》"],
+      [30,2,"思辨","當代宗教學者使用「單一主神教」這個詞時，意思和繆勒當初的定義一樣嗎？","今日學界常指「知道有很多神，但只拜一尊」。","不一樣。今日學界多用它來指「承認眾神存在，但個人實際崇拜的神只有一尊」的態度，與繆勒原指「隨情境輪換、尚未定型」的概念只有表面關聯。","《宗教學概論》"],
+      [31,3,"進階","教會史學家哈納克曾說：「知道這一宗教（基督宗教），也就知道所有的宗教。」這句話為什麼是針對繆勒而發的？","對照繆勒的「只知其一，一無所知」。","哈納克主張基督宗教具有最高典範性，刻意藉此與繆勒的「只知其一，一無所知」劃清界線，捍衛單一宗教的本質論立場。","《宗教學概論》／《闡釋神聖》"],
+      [32,3,"進階","同樣都把「依賴感」視為宗教的情感核心，繆勒和施萊爾馬赫（Schleiermacher）的切入點有什麼不同？","一個是神學哲學傳統，一個是比較語言與自然經驗。","施萊爾馬赫將「絕對依賴感」建立在神學與形上學傳統上；繆勒則將無力感與依賴感放進人類面對自然現象、並透過比較語言學命名的歷史脈絡中。","《宗教學入門》／《宗教學概論》"],
+      [33,3,"基礎","傳統的「大自然象徵說」和繆勒的「自然神話學」都在談神話與自然，兩者最大的差別在哪裡？","神話到底直接指涉「自然」，還是指涉「語言」？","傳統學說認為神話直接指涉「大自然」這個實在；繆勒則認為神話指涉的情境是「語言」，主張神話源自人類對語言的錯誤應用。","《宗教學入門》"],
+      [34,3,"進階","英國人類學家泰勒提出「萬物有靈論」，繆勒與泰勒在「人類宗教是進步還是退化」這件事上，立場如何完全相反？","泰勒相信由低到高演化；繆勒認為遠古已觸及純淨概念。","泰勒（與弗雷澤）主張人類是由低階的泛靈論／巫術逐步「進步」到一神教與科學；繆勒則認為遠古雅利安人已具備對無限的直覺，後來的神話反而是語言「退化」的產物。","《宗教學概論》／Davis & Nicholls"],
+      [35,3,"思辨","泰勒曾稱讚繆勒的語言學，但他在「語言的起源」上卻批判繆勒「落後於科學方法」。泰勒不滿繆勒的哪一點？","康德式的「先驗理性能力」 vs. 模仿聲音與感嘆詞。","泰勒反對繆勒受康德影響、主張原始語根來自人類先驗理性能力的說法，認為模仿動物叫聲與感嘆詞的理論更有科學價值。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [36,3,"進階","繆勒在 1873 年挑戰達爾文的《人類的由來》，他用哪一條界線試圖證明「人類不可能由動物演化而來」？","區分「情感語言」與「理性語言」。","他區分「情感語言」（模仿與感嘆，動物與人皆有）與「理性語言」（與先驗抽象概念相連），主張理性語言與抽象概念是「人與野獸之間無法跨越的邊界」。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [37,3,"思辨","美國語言學家惠特尼（W. D. Whitney）對繆勒發動長年批判，他抓到了繆勒方法論上的哪一個「自相矛盾」？","一邊說自己是「自然科學」，另一邊又靠「非物質的先驗心靈」。","繆勒一方面宣稱「語言科學」是像地質學一樣受自然法則支配的「自然科學」，另一方面在對抗達爾文時又搬出康德的先驗唯心論，兩者彼此衝突。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [38,3,"思辨","後來開創結構主義語言學的索旭爾（Saussure），為什麼更推崇惠特尼而貶低繆勒？","語言是「自然有機體」還是「社會制度」？","惠特尼主張語言是說話社群共同塑造的「人類社會制度」，預示了索旭爾的現代語言學；索旭爾則將繆勒歸類為過時的比較語文學派，並批評他缺乏嚴謹治學良心。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [39,3,"進階","「神話與儀式學派」（如羅伯特森·史密斯）認為「行動／儀式」與「語言／神話」誰先誰後？這如何顛覆繆勒？","他們把神話比喻為附屬於歌劇演出的「劇本」。","該學派認為宗教的核心是義務性的「儀式與行動」，神話只是附屬於儀式的次要口頭詮釋，這與繆勒把「語言」視為首要表達方式完全不同。","《宗教學概論》"],
+      [40,3,"基礎","法國社會學家杜爾凱姆（Durkheim）與繆勒相比，誰關注「個人感官與語言」，誰關注「集體社會」？","杜爾凱姆認為宗教是「社會事實」。","繆勒關注個人面對自然現象時的超越情感與詩意命名；杜爾凱姆則主張宗教是「社會事實」，透過區分神聖與世俗及圖騰儀式整合群體，「社會才是宗教的真正對象」。","《宗教學概論》／《闡釋神聖》"],
+      [41,4,"進階","語文學一度被稱為「科學之王」，為什麼繆勒的語言神話學到了二十世紀初卻迅速衰退、被學界淘汰？","「科學」的定義改變了，加上田野民族學的興起。","一方面「科學」定義轉向強調實驗與實證的自然科學，繆勒的唯心論失勢；另一方面現代語文學與田野民族學證實神話伴隨儀式與群體傳承，不能化約為語言誤用。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [42,4,"思辨","既然繆勒的具體語源學結論多半被淘汰了，為什麼說「比較宗教學」這門學科反而是從他的失敗中誕生的？","他的「語言科學」雖然離開了語言學界，卻在大學裡開闢了哪塊新領地？","正如學者特納所言，繆勒充滿人文關懷的「語言科學」雖然沒有留在語言學界，卻成功走出語言學，為歐美大學建立了一門獨立、非神學的「比較宗教學」新學科。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [43,4,"進階","繆勒主編了五十卷的《東方聖典叢書》，這項劃時代的工程帶來了什麼意想不到的文化「副作用」？","想想西方人如何因此看待「東方」與「文本經典」。","雖然奠定了比較宗教學的文本基礎，但也讓西方人產生「將『東方』直接與『宗教』畫上等號」的刻板印象，並以基督宗教「聖經」的文本模式框限亞洲宗教。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [44,4,"基礎","繆勒被視為印度學權威，甚至印度各地的歌德學院都以他命名，但他自己對當代印度的真實態度是什麼？","他一輩子有沒有去過印度？他愛的是書本裡的古印度還是當代印度？","他終生從未去過印度，他熱愛的是書本裡古雅利安人的《梨俱吠陀》與吠檀多哲學，卻把當代印度教形容為從純淨一神信仰腐化而成的「腐爛的樹」。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [45,4,"進階","繆勒在 1854 年推廣「雅利安（Aryan）」概念時，曾寫下什麼爭議性的推測，導致語言學名詞被誤用為「種族」分類？","他把語言與哪一種身體特徵（臉部）掛鉤？","他曾試探性地將《梨俱吠陀》經文解讀為北印度「雅利安人」擁有較長的鼻子（相對於南方「扁鼻」族群），將語言分類與身體特徵掛鉤。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [46,4,"思辨","繆勒後來是否意識到「雅利安種族」的危險？他在 1872 年的演講中如何緊急澄清？","把「雅利安語」和「雅利安頭骨／血統」切割開來。","他明確警告：「世上有雅利安語和閃語，但談論雅利安種族、雅利安血統或雅利安頭骨，企圖純粹依語言進行人種分類，是違背所有邏輯規則的。」","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [47,4,"進階","繆勒主張英國殖民者與印度人是「雅利安兄弟」，並建議傳教士在印度尋找共同核心以促成宗教融合。這在當時惹惱了哪兩群人？","一邊重視人種區隔，一邊重視宗教排他性。","既惹惱了強調英國人種優越性與區隔的英國民族學家，也觸怒了堅持傳統排他性傳教立場的英國基督教保守派。","Davis & Nicholls《穆勒的職業生涯與學術軌跡》"],
+      [48,4,"思辨","繆勒依「語系」將人類宗教態度分為印度日耳曼語族、閃語族與圖蘭語族。站在當代宗教學立場，這種分類有什麼風險？","過度簡化文化多樣性，或隱含歐洲中心視角。","十九世紀的分類法往往帶有「一錘定音」的刻板印象，或隱含歐洲中心與一神論優越視角，容易忽略同一語族內部的文化多樣性與歷史情境差異。","《宗教學概論》／《闡釋神聖》"],
+      [49,4,"思辨","繆勒深信「宗教科學」可以像自然科學一樣完全客觀中立，但當代宗教學對這種「絕對客觀性」提出了什麼批判？","任何觀察都帶著研究者的框架與問題意識。","任何描述與比較都必須依賴特定的「闡釋框架」與研究者的問題意識，研究者只能揭露自己的前提並保持方法上的距離，並不存在完全無立場的「純粹客觀性」。","《闡釋神聖》／《宗教學入門》"],
+      [50,4,"基礎","如果今天有初學者問：「繆勒的理論既然多半過時了，為什麼我們還要花這麼多時間學他？」你會怎麼總結他的價值？","從「學科獨立」與「語言建構世界觀」兩個角度回答。","他打破了西方把「宗教＝基督宗教」的封閉視角，推動了大學裡的獨立宗教研究；更重要的是，他率先指出「語言與符號」如何建構人類的世界觀，這份洞見至今仍在哲學與符號學中發酵。","綜合四份文獻核心觀點"]
+    ];
+
+    const buildDefaultCards = () => RAW_DEFAULT_CARDS.map(([id, ci, difficulty, front_question, hint, back_answer, source]) => ({
+      id: String(id),
+      category: DEFAULT_CATEGORIES[ci].name,
+      difficulty,
+      front_question,
+      hint,
+      back_answer,
+      source,
+      isCustom: false
+    }));
+
+    // ==========================================
+    // 2. 精簡工具、儲存層、音效與主題管理
+    // ==========================================
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    const STORE_KEY = "muller_flashcards_v2";
+    const LEGACY_PROGRESS_KEY = "muller_flashcards_progress_v1";
+    const LEGACY_CUSTOM_KEY = "muller_flashcards_custom_v1";
+
+    function loadStore() {
+      const defaults = {
+        meta: { ...DEFAULT_META },
+        categories: DEFAULT_CATEGORIES.map(c => ({ ...c })),
+        cards: buildDefaultCards(),
+        progress: {},
+        prefs: { dark: Boolean(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches), sound: true }
+      };
+
+      // 若是下載打包的離線檔且尚無本地儲存，優先載入內嵌快照
+      try {
+        const snap = JSON.parse(($("embedded-snapshot")?.textContent || "null").trim());
+        if (snap && Array.isArray(snap.cards) && Array.isArray(snap.categories)) {
+          defaults.meta = { ...defaults.meta, ...(snap.meta || {}) };
+          defaults.categories = snap.categories.length ? snap.categories : defaults.categories;
+          defaults.cards = snap.cards;
+        }
+      } catch {}
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+        if (saved && Array.isArray(saved.cards) && Array.isArray(saved.categories)) {
+          return {
+            meta: { ...defaults.meta, ...(saved.meta || {}) },
+            categories: saved.categories.length ? saved.categories : defaults.categories,
+            cards: saved.cards,
+            progress: saved.progress || {},
+            prefs: { ...defaults.prefs, ...(saved.prefs || {}) }
+          };
+        }
+        const oldProg = JSON.parse(localStorage.getItem(LEGACY_PROGRESS_KEY) || "{}");
+        const oldCustom = JSON.parse(localStorage.getItem(LEGACY_CUSTOM_KEY) || "[]");
+        if (Object.keys(oldProg).length || oldCustom.length) {
+          defaults.progress = oldProg;
+          oldCustom.forEach(c => defaults.cards.push({ ...c, id: String(c.id), isCustom: true }));
+        }
+      } catch {}
+      return defaults;
+    }
+
+    let state = loadStore();
+    let queue = [], idx = 0, flipped = false, modeTitle = "";
+    let sessionStats = { mastered: 0, fuzzy: 0, unknown: 0 };
+    let toastTimer, audioCtx;
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = Object.assign(document.createElement("a"), { href: url, download: filename });
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // 一鍵打包下載可攜式離線 HTML 單檔（內嵌目前課程、分類與所有題目）
+    function downloadOfflineApp() {
+      const clone = document.documentElement.cloneNode(true);
+      // 還原乾淨的初始畫面狀態，不把開啟中的彈窗或 Toast 打包進去
+      clone.querySelectorAll(".modal").forEach(m => m.classList.add("hidden"));
+      const toastEl = clone.querySelector("#toast");
+      if (toastEl) { toastEl.classList.remove("show"); toastEl.textContent = ""; }
+      ["home", "arena", "summary"].forEach(v => {
+        const sec = clone.querySelector(`#view-${v}`);
+        if (sec) sec.classList.toggle("hidden", v !== "home");
+      });
+
+      const snapEl = clone.querySelector("#embedded-snapshot");
+      if (snapEl) {
+        const snapshot = { meta: state.meta, categories: state.categories, cards: state.cards };
+        snapEl.textContent = JSON.stringify(snapshot).replace(/<\//g, "<\\/");
+      }
+
+      const safeTitle = (state.meta.title || "離線字卡").replace(/[\\/:*?"<>|]/g, "").slice(0, 16);
+      const date = new Date().toISOString().slice(0, 10);
+      downloadFile(`${safeTitle}_離線版_${date}.html`, "<!DOCTYPE html>\n" + clone.outerHTML, "text/html;charset=utf-8;");
+      showToast("已下載離線完整版 HTML（雙擊即可離線使用）");
+    }
+
+    // Web Audio API 輕量音效合成
+    function playSfx(type) {
+      if (!state.prefs.sound) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = audioCtx || new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const tone = (freq, dur, delay = 0, wave = "sine", vol = 0.08) => {
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + delay);
+          gain.gain.setValueAtTime(0.0001, now + delay);
+          gain.gain.exponentialRampToValueAtTime(vol, now + delay + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + delay);
+          osc.stop(now + delay + dur + 0.02);
+        };
+        if (type === "flip") tone(380, 0.07, 0, "triangle", 0.06);
+        else if (type === "mastered") { tone(523.25, 0.12); tone(659.25, 0.18, 0.07); }
+        else if (type === "fuzzy") tone(415, 0.14, 0, "triangle", 0.06);
+        else if (type === "unknown") tone(220, 0.18, 0, "sawtooth", 0.045);
+        else if (type === "complete") { tone(523.25, 0.14); tone(659.25, 0.14, 0.09); tone(783.99, 0.28, 0.18); }
+      } catch {}
+    }
+
+    function applyPrefs() {
+      document.documentElement.classList.toggle("dark", Boolean(state.prefs.dark));
+      $("btn-theme").textContent = state.prefs.dark ? "☀️" : "🌙";
+      $("btn-sound").textContent = state.prefs.sound ? "🔊" : "🔇";
+    }
+
+    function toggleTheme() {
+      state.prefs.dark = !state.prefs.dark;
+      saveState();
+      applyPrefs();
+      showToast(state.prefs.dark ? "已切換為深色書房模式" : "已切換為古典羊皮紙淺色模式");
+    }
+
+    function toggleSound() {
+      state.prefs.sound = !state.prefs.sound;
+      saveState();
+      applyPrefs();
+      if (state.prefs.sound) playSfx("flip");
+      showToast(state.prefs.sound ? "音效已開啟" : "音效已靜音");
+    }
+
+    // ==========================================
+    // 3. 首頁與視圖切換
+    // ==========================================
+    function switchView(name) {
+      ["home", "arena", "summary"].forEach(v => $(`view-${v}`).classList.toggle("hidden", v !== name));
+    }
+
+    function goHome() {
+      renderHome();
+      switchView("home");
+    }
+
+    function renderHome() {
+      const { meta, cards, categories, progress } = state;
+      document.title = meta.title;
+      $("hdr-title").textContent = meta.title;
+      $("hdr-subtitle").textContent = meta.subtitle;
+      $("hero-tag").textContent = meta.heroTag;
+      $("hero-title").textContent = meta.heroTitle;
+      $("hero-desc").textContent = meta.heroDesc;
+
+      let mastered = 0, fuzzy = 0, unknown = 0, score = 0, customCount = 0;
+      cards.forEach(c => {
+        if (c.isCustom) customCount++;
+        const st = progress[c.id];
+        if (st === "mastered") { mastered++; score += 2; }
+        else if (st === "fuzzy") { fuzzy++; score += 1; }
+        else if (st === "unknown") { unknown++; }
+      });
+
+      $("stat-total").textContent = cards.length;
+      $("stat-custom-count").textContent = customCount ? `(含自訂 ${customCount} 題)` : "";
+      $("stat-mastered").textContent = mastered;
+      $("stat-fuzzy").textContent = fuzzy;
+      $("stat-unknown").textContent = unknown;
+      $("stat-score").textContent = score;
+      $("stat-overall-bar").style.width = `${cards.length ? Math.round((mastered / cards.length) * 100) : 0}%`;
+
+      const weakCount = fuzzy + unknown;
+      $("home-weak-count").textContent = weakCount;
+      $("btn-home-weak").classList.toggle("hidden", weakCount === 0);
+
+      $("category-grid").innerHTML = categories.map((cat, i) => {
+        const list = cards.filter(c => c.category === cat.name);
+        const m = list.filter(c => progress[c.id] === "mastered").length;
+        const pct = list.length ? Math.round((m / list.length) * 100) : 0;
+        return `
+          <div class="card cat-card" onclick="startCategory(${i})">
+            <div>
+              <div class="between">
+                <span style="font-size:24px;">${esc(cat.icon || "📌")}</span>
+                <span class="badge badge-soft">${list.length} 題</span>
+              </div>
+              <h3 class="serif">${esc(cat.name)}</h3>
+              <p>${esc(cat.desc || "")}</p>
+            </div>
+            <div class="cat-foot">
+              <div class="between" style="font-size:12px; margin-bottom:6px;">
+                <span class="muted">已掌握 ${m} / ${list.length}</span>
+                <strong class="accent-text">${pct}%</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    // ==========================================
+    // 4. 翻牌挑戰與自評邏輯
+    // ==========================================
+    function startCategory(catIndex) {
+      const cat = state.categories[catIndex];
+      if (!cat) return;
+      const list = state.cards.filter(c => c.category === cat.name);
+      if (!list.length) return showToast("此分類目前沒有題目，可點擊「新增字卡」加入。");
+      startArena(list, cat.name);
+    }
+
+    function startRandomChallenge() {
+      if (!state.cards.length) return showToast("目前題庫為空，請先新增或匯入題目。");
+      const shuffled = [...state.cards].sort(() => Math.random() - 0.5).slice(0, 10);
+      startArena(shuffled, `隨機抽考（${shuffled.length} 題）`);
+    }
+
+    function startWeaknessReview() {
+      const weak = state.cards.filter(c => ["unknown", "fuzzy"].includes(state.progress[c.id]));
+      if (!weak.length) return showToast("太棒了！目前沒有紅牌或黃牌錯題。");
+      startArena(weak, "錯題重點複習");
+    }
+
+    function startArena(cards, title) {
+      queue = [...cards];
+      idx = 0;
+      modeTitle = title;
+      sessionStats = { mastered: 0, fuzzy: 0, unknown: 0 };
+      $("arena-title").textContent = title;
+      switchView("arena");
+      loadCard();
+    }
+
+    function loadCard() {
+      if (idx >= queue.length) {
+        playSfx("complete");
+        $("summary-subtitle").textContent = `主題：${modeTitle}`;
+        $("sum-mastered").textContent = sessionStats.mastered;
+        $("sum-fuzzy").textContent = sessionStats.fuzzy;
+        $("sum-unknown").textContent = sessionStats.unknown;
+        return switchView("summary");
+      }
+
+      const card = queue[idx];
+      flipped = false;
+      $("flashcard-inner").classList.remove("flipped");
+      $("rating-controls").classList.add("disabled");
+
+      $("arena-progress").textContent = `${idx + 1} / ${queue.length}`;
+      $("arena-progress-bar").style.width = `${Math.round(((idx + 1) / queue.length) * 100)}%`;
+
+      $("card-category-badge").textContent = card.category;
+      $("card-difficulty-badge").textContent = card.difficulty;
+      $("card-id-label").textContent = `#${card.id}`;
+      $("card-front-question").textContent = card.front_question;
+      $("card-back-answer").textContent = card.back_answer;
+      $("card-source").textContent = card.source || "自訂補充";
+      $("card-custom-badge").classList.toggle("hidden", !card.isCustom);
+
+      $("card-hint-box").classList.add("hidden");
+      $("card-hint-box").textContent = card.hint || "試著從核心概念、歷史脈絡與比較視角切入思考。";
+      $("hint-btn-text").textContent = "給我一點線索";
+    }
+
+    function flipCard() {
+      flipped = !flipped;
+      playSfx("flip");
+      $("flashcard-inner").classList.toggle("flipped", flipped);
+      if (flipped) $("rating-controls").classList.remove("disabled");
+    }
+
+    function toggleHint() {
+      const hidden = $("card-hint-box").classList.toggle("hidden");
+      $("hint-btn-text").textContent = hidden ? "給我一點線索" : "收起線索";
+    }
+
+    function rateCard(status) {
+      if (!flipped) return;
+      const card = queue[idx];
+      state.progress[card.id] = status;
+      saveState();
+      playSfx(status);
+      sessionStats[status]++;
+
+      if (status === "fuzzy") queue.splice(Math.min(idx + 4, queue.length), 0, card);
+      idx++;
+      loadCard();
+    }
+
+    function editCurrentCard() {
+      if (queue[idx]) openCardModal(queue[idx].id);
+    }
+
+    function deleteCurrentCard() {
+      const card = queue[idx];
+      if (!card || !confirm(`確定要刪除題目 #${card.id} 嗎？`)) return;
+      state.cards = state.cards.filter(c => c.id !== card.id);
+      delete state.progress[card.id];
+      saveState();
+      queue = queue.filter((c, i) => i < idx || c.id !== card.id);
+      showToast("已刪除字卡");
+      loadCard();
+    }
+
+    // ==========================================
+    // 5. 彈窗與新增／編輯字卡
+    // ==========================================
+    function closeModals() {
+      document.querySelectorAll(".modal").forEach(m => m.classList.add("hidden"));
+    }
+
+    function populateCategorySelect(selectEl, includeAll = false) {
+      selectEl.innerHTML = (includeAll ? `<option value="">全部分類</option>` : "") +
+        state.categories.map(c => `<option value="${esc(c.name)}">${esc(c.icon)} ${esc(c.name)}</option>`).join("");
+    }
+
+    function openCardModal(editId = null) {
+      closeModals();
+      populateCategorySelect($("input-category"));
+      $("card-form").reset();
+      $("edit-card-id").value = editId || "";
+
+      if (editId) {
+        const card = state.cards.find(c => c.id === String(editId));
+        if (!card) return;
+        $("card-modal-title").textContent = `✏️ 編輯字卡 (#${card.id})`;
+        $("input-category").value = card.category;
+        $("input-difficulty").value = card.difficulty;
+        $("input-question").value = card.front_question;
+        $("input-hint").value = card.hint || "";
+        $("input-answer").value = card.back_answer;
+        $("input-source").value = card.source || "";
+      } else {
+        $("card-modal-title").textContent = "➕ 新增自訂字卡";
+      }
+      $("modal-card").classList.remove("hidden");
+    }
+
+    function handleSaveCard(e) {
+      e.preventDefault();
+      const editId = $("edit-card-id").value;
+      const payload = {
+        category: $("input-category").value,
+        difficulty: $("input-difficulty").value,
+        front_question: $("input-question").value.trim(),
+        hint: $("input-hint").value.trim(),
+        back_answer: $("input-answer").value.trim(),
+        source: $("input-source").value.trim() || "教師／學生自訂"
+      };
+
+      if (editId) {
+        const target = state.cards.find(c => c.id === editId);
+        if (target) Object.assign(target, payload);
+        queue.forEach(c => { if (c.id === editId) Object.assign(c, payload); });
+        showToast(`已更新字卡 #${editId}`);
+      } else {
+        state.cards.push({ id: "C" + Date.now().toString().slice(-6), ...payload, isCustom: true });
+        showToast(`已新增字卡至「${payload.category}」`);
+      }
+
+      saveState();
+      closeModals();
+      renderHome();
+      if (!$("view-arena").classList.contains("hidden")) loadCard();
+    }
+
+    // ==========================================
+    // 6. 題庫管理、課程設定、JSON／CSV 匯入匯出
+    // ==========================================
+    function openManageModal(tab = "cards") {
+      closeModals();
+      populateCategorySelect($("manage-filter-cat"), true);
+      $("modal-manage").classList.remove("hidden");
+      switchManageTab(tab);
+    }
+
+    function switchManageTab(tab) {
+      ["cards", "io", "course"].forEach(t => $(`tab-${t}`).classList.toggle("hidden", t !== tab));
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tab));
+      if (tab === "cards") renderManageCards();
+      if (tab === "io") {
+        const customN = state.cards.filter(c => c.isCustom).length;
+        $("io-summary").textContent = `共 ${state.cards.length} 題（自訂 ${customN} 題）`;
+      }
+      if (tab === "course") renderCourseTab();
+    }
+
+    function renderManageCards() {
+      const q = $("manage-search").value.trim().toLowerCase();
+      const cat = $("manage-filter-cat").value;
+      const filtered = state.cards.filter(c =>
+        (!cat || c.category === cat) &&
+        (!q || [c.id, c.front_question, c.back_answer, c.source].join(" ").toLowerCase().includes(q))
+      );
+      const listEl = $("manage-card-list");
+      if (!filtered.length) {
+        listEl.innerHTML = `<p class="muted" style="text-align:center; padding:32px 0; font-size:14px;">找不到符合條件的題目</p>`;
+        return;
+      }
+      listEl.innerHTML = filtered.map(c => `
+        <div class="item-row">
+          <div style="min-width:0; flex:1;">
+            <div class="row" style="gap:6px; margin-bottom:4px;">
+              <span class="mono muted" style="font-size:12px;">#${esc(c.id)}</span>
+              <span class="badge badge-sq badge-soft">${esc(c.category)}</span>
+              <span class="badge badge-sq badge-amber">${esc(c.difficulty)}</span>
+              ${c.isCustom ? `<span class="badge badge-sq badge-purple">自訂</span>` : ""}
+            </div>
+            <p class="line-clamp-2" style="font-size:13px; font-weight:500;">${esc(c.front_question)}</p>
+          </div>
+          <div class="row" style="gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-surface btn-sm" onclick="openCardModal('${esc(c.id)}')">編輯</button>
+            <button type="button" class="btn btn-rose btn-sm" onclick="deleteCardById('${esc(c.id)}')">刪除</button>
+          </div>
+        </div>`).join("");
+    }
+
+    function deleteCardById(id) {
+      if (!confirm(`確定要刪除題目 #${id} 嗎？`)) return;
+      state.cards = state.cards.filter(c => c.id !== id);
+      delete state.progress[id];
+      saveState();
+      renderManageCards();
+      renderHome();
+      showToast(`已刪除 #${id}`);
+    }
+
+    function renderCourseTab() {
+      $("meta-title").value = state.meta.title;
+      $("meta-subtitle").value = state.meta.subtitle;
+      $("meta-hero-title").value = state.meta.heroTitle;
+      $("meta-hero-desc").value = state.meta.heroDesc;
+
+      $("manage-cat-list").innerHTML = state.categories.map((cat, i) => `
+        <div class="cat-edit-row">
+          <input value="${esc(cat.icon)}" onchange="updateCategory(${i},'icon',this.value)" class="field" style="width:48px; text-align:center;" />
+          <input value="${esc(cat.name)}" onchange="updateCategory(${i},'name',this.value)" class="field" style="flex:1 1 130px;" />
+          <input value="${esc(cat.desc || "")}" onchange="updateCategory(${i},'desc',this.value)" placeholder="分類說明" class="field" style="flex:1 1 150px;" />
+          <button type="button" class="btn btn-rose btn-sm" onclick="deleteCategory(${i})">刪除</button>
+        </div>`).join("");
+    }
+
+    function saveCourseMeta(e) {
+      e.preventDefault();
+      state.meta.title = $("meta-title").value.trim() || DEFAULT_META.title;
+      state.meta.subtitle = $("meta-subtitle").value.trim();
+      state.meta.heroTitle = $("meta-hero-title").value.trim();
+      state.meta.heroDesc = $("meta-hero-desc").value.trim();
+      saveState();
+      renderHome();
+      showToast("課程標題與說明已更新");
+    }
+
+    function updateCategory(index, key, val) {
+      const cat = state.categories[index];
+      const trimmed = val.trim();
+      if (!cat || (key === "name" && !trimmed)) return renderCourseTab();
+      if (key === "name") {
+        if (state.categories.some((c, i) => i !== index && c.name === trimmed)) {
+          showToast("分類名稱不可重複");
+          return renderCourseTab();
+        }
+        const oldName = cat.name;
+        state.cards.forEach(c => { if (c.category === oldName) c.category = trimmed; });
+      }
+      cat[key] = trimmed;
+      saveState();
+      renderHome();
+      showToast("已更新主題分類");
+    }
+
+    function addCategory(e) {
+      e.preventDefault();
+      const name = $("new-cat-name").value.trim();
+      if (!name || state.categories.some(c => c.name === name)) return showToast("請輸入不重複的主題名稱");
+      state.categories.push({ icon: $("new-cat-icon").value.trim() || "📌", name, desc: $("new-cat-desc").value.trim() });
+      $("new-cat-name").value = "";
+      $("new-cat-desc").value = "";
+      saveState();
+      renderCourseTab();
+      renderHome();
+      showToast(`已新增主題「${name}」`);
+    }
+
+    function deleteCategory(index) {
+      if (state.categories.length <= 1) return showToast("至少須保留一個主題分類");
+      const target = state.categories[index];
+      const count = state.cards.filter(c => c.category === target.name).length;
+      const fallback = state.categories.find((_, i) => i !== index).name;
+      if (!confirm(`確定要刪除分類「${target.name}」嗎？${count ? `\n原屬此分類的 ${count} 題將移至「${fallback}」。` : ""}`)) return;
+      state.cards.forEach(c => { if (c.category === target.name) c.category = fallback; });
+      state.categories.splice(index, 1);
+      saveState();
+      renderCourseTab();
+      renderHome();
+      showToast("已刪除主題分類");
+    }
+
+    function exportDeck(scope, format) {
+      const list = scope === "custom" ? state.cards.filter(c => c.isCustom) : state.cards;
+      if (!list.length) return showToast(scope === "custom" ? "目前沒有自訂題目可匯出" : "目前題庫為空");
+      const date = new Date().toISOString().slice(0, 10);
+      const label = scope === "custom" ? "自訂題庫" : "完整題庫";
+      const prefix = (state.meta.title || "題庫").replace(/[\\/:*?"<>|]/g, "").slice(0, 12);
+
+      if (format === "json") {
+        const payload = scope === "all" ? { version: 2, meta: state.meta, categories: state.categories, cards: list } : list;
+        downloadFile(`${prefix}_${label}_${date}.json`, JSON.stringify(payload, null, 2), "application/json");
+      } else {
+        const cell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const headers = ["題號", "主題分類", "難度", "蘇格拉底反問（正面）", "思考提示", "核心解答（背面）", "參考出處"];
+        const rows = list.map(c => [c.id, c.category, c.difficulty, c.front_question, c.hint, c.back_answer, c.source].map(cell).join(","));
+        downloadFile(`${prefix}_${label}_${date}.csv`, "\uFEFF" + [headers.map(cell).join(","), ...rows].join("\r\n"), "text/csv;charset=utf-8;");
+      }
+      showToast(`已匯出${label}（${list.length} 題）`);
+    }
+
+    function parseCSV(text) {
+      const clean = text.replace(/^\uFEFF/, "");
+      const rows = [];
+      let row = [], val = "", inQuotes = false;
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i], next = clean[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { val += '"'; i++; }
+          else if (ch === '"') inQuotes = false;
+          else val += ch;
+        } else if (ch === '"') inQuotes = true;
+        else if (ch === ",") { row.push(val); val = ""; }
+        else if (ch === "\r" || ch === "\n") {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(val); rows.push(row); row = []; val = "";
+        } else val += ch;
+      }
+      if (val.length || row.length) { row.push(val); rows.push(row); }
+      return rows.filter(r => r.some(cell => cell.trim() !== ""));
+    }
+
+    function handleImportDeck(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const replaceMode = $("import-replace-mode").checked;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const text = String(e.target.result || "");
+          let incomingCards = [], incomingMeta = null, incomingCats = null;
+
+          if (file.name.toLowerCase().endsWith(".csv") || (!text.trim().startsWith("{") && !text.trim().startsWith("["))) {
+            const rows = parseCSV(text);
+            if (rows.length < 2) throw new Error("CSV 至少須包含表頭與一筆題目資料");
+            const mapKey = (h) => {
+              const s = h.trim().toLowerCase();
+              if (/題號|^id$/.test(s)) return "id";
+              if (/分類|主題|category/.test(s)) return "category";
+              if (/難度|difficulty/.test(s)) return "difficulty";
+              if (/反問|正面|問題|question/.test(s)) return "front_question";
+              if (/提示|線索|hint/.test(s)) return "hint";
+              if (/解答|背面|答案|answer/.test(s)) return "back_answer";
+              if (/出處|來源|備註|source/.test(s)) return "source";
+              return "";
+            };
+            const cols = rows[0].map(mapKey);
+            incomingCards = rows.slice(1).map(r => {
+              const obj = {};
+              cols.forEach((k, i) => { if (k) obj[k] = (r[i] || "").trim(); });
+              return obj;
+            });
+          } else {
+            const parsed = JSON.parse(text);
+            if (Array.isArray(parsed)) incomingCards = parsed;
+            else if (parsed && Array.isArray(parsed.cards)) {
+              incomingCards = parsed.cards;
+              incomingMeta = parsed.meta || null;
+              incomingCats = Array.isArray(parsed.categories) ? parsed.categories : null;
+            } else throw new Error("JSON 須為題目陣列或完整題庫物件");
+          }
+
+          if (replaceMode) {
+            if (!confirm("確定要用匯入檔案「整套替換」目前所有題目嗎？")) return;
+            state.cards = [];
+            state.progress = {};
+            if (incomingMeta) state.meta = { ...state.meta, ...incomingMeta };
+            if (incomingCats && incomingCats.length) state.categories = incomingCats.map(c => ({ icon: c.icon || "📌", name: String(c.name), desc: c.desc || "" }));
+          }
+
+          const existingIds = new Set(state.cards.map(c => c.id));
+          let added = 0, skipped = 0;
+
+          incomingCards.forEach((item, i) => {
+            const q = String(item.front_question || "").trim();
+            const a = String(item.back_answer || "").trim();
+            if (!q || !a) { skipped++; return; }
+            const cid = item.id ? String(item.id).trim() : `IMP_${Date.now().toString().slice(-5)}_${i}`;
+            if (existingIds.has(cid)) { skipped++; return; }
+
+            const catName = String(item.category || "").trim() || (state.categories[0]?.name || "綜合題庫");
+            if (!state.categories.some(c => c.name === catName)) {
+              state.categories.push({ icon: "📌", name: catName, desc: "匯入主題分類" });
+            }
+
+            state.cards.push({
+              id: cid,
+              category: catName,
+              difficulty: ["基礎", "進階", "思辨"].includes(item.difficulty) ? item.difficulty : "進階",
+              front_question: q,
+              hint: String(item.hint || "").trim(),
+              back_answer: a,
+              source: String(item.source || "匯入題庫").trim(),
+              isCustom: replaceMode ? Boolean(item.isCustom) : true
+            });
+            existingIds.add(cid);
+            added++;
+          });
+
+          saveState();
+          renderHome();
+          switchManageTab("io");
+          showToast(`匯入完成：新增 ${added} 題${skipped ? `，略過 ${skipped} 題` : ""}`);
+        } catch (err) {
+          alert("題庫匯入失敗：" + err.message);
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+    }
+
+    function exportProgress() {
+      const count = Object.keys(state.progress).length;
+      if (!count) return showToast("目前尚未有任何作答紀錄可匯出");
+      const date = new Date().toISOString().slice(0, 10);
+      downloadFile(`學習紀錄_${date}.json`, JSON.stringify({ type: "flashcards_progress", exportedAt: new Date().toISOString(), progress: state.progress }, null, 2), "application/json");
+      showToast(`已匯出 ${count} 筆學習紀錄`);
+    }
+
+    function handleImportProgress(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const prog = parsed.progress || parsed;
+          if (!prog || typeof prog !== "object" || Array.isArray(prog)) throw new Error("格式不正確");
+          let imported = 0;
+          Object.entries(prog).forEach(([k, v]) => {
+            if (["mastered", "fuzzy", "unknown"].includes(v)) { state.progress[String(k)] = v; imported++; }
+          });
+          if (!imported) throw new Error("檔案中沒有有效的作答紀錄");
+          saveState();
+          renderHome();
+          showToast(`已成功匯入 ${imported} 筆學習紀錄`);
+        } catch (err) {
+          alert("學習紀錄匯入失敗：" + err.message);
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+    }
+
+    function clearCustomCards() {
+      const custom = state.cards.filter(c => c.isCustom);
+      if (!custom.length) return showToast("目前沒有自訂題目可清除");
+      if (!confirm(`確定要清除 ${custom.length} 題自訂題目嗎？`)) return;
+      custom.forEach(c => delete state.progress[c.id]);
+      state.cards = state.cards.filter(c => !c.isCustom);
+      saveState();
+      renderHome();
+      switchManageTab("io");
+      showToast("已清除所有自訂題目");
+    }
+
+    function restoreDefaultDeck() {
+      if (!confirm("確定要還原回「馬克斯·繆勒 50 題」預設課程與分類嗎？（目前題庫與作答進度將重置）")) return;
+      state.meta = { ...DEFAULT_META };
+      state.categories = DEFAULT_CATEGORIES.map(c => ({ ...c }));
+      state.cards = buildDefaultCards();
+      state.progress = {};
+      saveState();
+      closeModals();
+      goHome();
+      showToast("已還原馬克斯·繆勒預設 50 題");
+    }
+
+    // ==========================================
+    // 7. 學習診斷與快捷鍵
+    // ==========================================
+    function openDiagnosticModal() {
+      closeModals();
+      const { cards, categories, progress } = state;
+
+      $("diag-bars").innerHTML = categories.map(cat => {
+        const list = cards.filter(c => c.category === cat.name);
+        const m = list.filter(c => progress[c.id] === "mastered").length;
+        const pct = list.length ? Math.round((m / list.length) * 100) : 0;
+        return `
+          <div>
+            <div class="between" style="font-size:12px; margin-bottom:4px;">
+              <span>${esc(cat.icon)} ${esc(cat.name)}</span>
+              <strong class="accent-text">${m}/${list.length} (${pct}%)</strong>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+          </div>`;
+      }).join("");
+
+      const weak = cards.filter(c => ["unknown", "fuzzy"].includes(progress[c.id]));
+      $("diag-weak-list").innerHTML = weak.length
+        ? weak.map(c => `<div class="card" style="padding:10px; border-radius:10px;"><strong>${progress[c.id] === "unknown" ? "🔴" : "🟡"} [#${esc(c.id)} ${esc(c.category)}]</strong> ${esc(c.front_question)}</div>`).join("")
+        : `<p class="muted" style="text-align:center; padding:16px 0;">目前沒有標記為紅牌或黃牌的題目。</p>`;
+
+      $("modal-diagnostic").classList.remove("hidden");
+    }
+
+    function copyDiagnosticReport() {
+      const { meta, cards, categories, progress } = state;
+      const lines = [`【${meta.title} - 學習診斷報告】`];
+      categories.forEach(cat => {
+        const list = cards.filter(c => c.category === cat.name);
+        const m = list.filter(c => progress[c.id] === "mastered").length;
+        lines.push(`- ${cat.name}：已掌握 ${m}/${list.length} (${list.length ? Math.round((m / list.length) * 100) : 0}%)`);
+      });
+      const weak = cards.filter(c => ["unknown", "fuzzy"].includes(progress[c.id]));
+      lines.push(`\n待加強題目（共 ${weak.length} 題）：`);
+      lines.push(...(weak.length ? weak.map(c => `${progress[c.id] === "unknown" ? "[紅牌]" : "[黃牌]"} #${c.id} ${c.front_question}`) : ["（無）"]));
+
+      const text = lines.join("\n");
+      const fallback = () => {
+        const ta = Object.assign(document.createElement("textarea"), { value: text });
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      };
+      (navigator.clipboard ? navigator.clipboard.writeText(text).catch(fallback) : Promise.resolve(fallback()))
+        .then(() => showToast("已複製學習診斷報告！"));
+    }
+
+    function resetProgress() {
+      if (!confirm("確定要清除所有作答進度與紅黃綠牌紀錄嗎？（題庫內容會完整保留）")) return;
+      state.progress = {};
+      saveState();
+      goHome();
+      showToast("已重置作答進度");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") return closeModals();
+      if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
+      if (document.querySelector(".modal:not(.hidden)")) return;
+      if ($("view-arena").classList.contains("hidden")) return;
+
+      if (e.code === "Space") { e.preventDefault(); flipCard(); }
+      else if (e.key.toLowerCase() === "h") toggleHint();
+      else if (flipped && e.key === "1") rateCard("mastered");
+      else if (flipped && e.key === "2") rateCard("fuzzy");
+      else if (flipped && e.key === "3") rateCard("unknown");
+    });
+
+    applyPrefs();
+    renderHome();
+  </script>
+
+
+</body></html>
